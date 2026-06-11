@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>审查逮捕/审查起诉质效标准 · 逐条全文+嵌套导图</title>
+<style>
+:root {
+  --bg: #f8f9fa; --card: #fff; --text: #1e293b; --text2: #64748b;
+  --border: #e2e8f0; --shadow: 0 1px 3px rgba(0,0,0,.06);
+  --arrest: #7c3aed; --arrest-bg: #f5f3ff; --arrest-light: #ede9fe;
+  --prosecute: #0e7490; --prosecute-bg: #ecfeff; --prosecute-light: #cffafe;
+  --ref: #d97706; --ref-bg: #fffbeb; --ref-border: #fcd34d;
+  --radius: 8px;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--text); line-height:1.8; }
+
+/* ── Top Nav ── */
+#topnav {
+  position:sticky; top:0; z-index:100; background:#1e293b; padding:0 32px;
+  display:flex; gap:0; align-items:center; box-shadow:0 2px 8px rgba(0,0,0,.15);
+}
+#topnav .brand { color:#fff; font-weight:700; font-size:15px; margin-right:24px; white-space:nowrap; }
+#topnav button {
+  background:none; border:none; color:#94a3b8; padding:14px 18px; cursor:pointer;
+  font-size:13px; font-weight:500; border-bottom:2px solid transparent; transition:all .15s;
+}
+#topnav button:hover { color:#e2e8f0; background:#334155; }
+#topnav button.active { color:#fff; border-bottom-color:#38bdf8; }
+
+/* ── Content ── */
+main { max-width:960px; margin:0 auto; padding:32px 24px 64px; }
+.tab { display:none; }
+.tab.active { display:block; }
+
+/* ── Article Card ── */
+.art-card {
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:24px 28px; margin-bottom:16px; border-left:4px solid #cbd5e1;
+  transition: border-color .2s;
+}
+.art-card.arrest { border-left-color:var(--arrest); }
+.art-card.prosecute { border-left-color:var(--prosecute); }
+.art-num {
+  font-size:18px; font-weight:700; margin-bottom:2px;
+}
+.art-card.arrest .art-num { color:var(--arrest); }
+.art-card.prosecute .art-num { color:var(--prosecute); }
+.art-title {
+  font-size:14px; font-weight:600; color:var(--text2); margin-bottom:12px;
+}
+.art-content {
+  font-size:14px; line-height:2; color:var(--text);
+}
+.art-content ol, .art-content ul { margin:8px 0 8px 20px; }
+.art-content li { margin:2px 0; }
+
+/* ── Cross Reference Link ── */
+.xref {
+  display:inline; color:var(--ref); font-weight:600; cursor:pointer;
+  border-bottom:1px dashed var(--ref); padding:0 2px; transition:all .15s;
+  text-decoration:none;
+}
+.xref:hover { background:var(--ref-bg); border-bottom-style:solid; }
+.xref.external { color:#0d9488; border-bottom-color:#0d9488; }
+
+/* ── Modal ── */
+.modal-overlay {
+  display:none; position:fixed; top:0; left:0; width:100%; height:100%;
+  background:rgba(0,0,0,.45); z-index:200; justify-content:center; align-items:flex-start;
+  padding-top:60px; overflow-y:auto;
+}
+.modal-overlay.show { display:flex; }
+.modal-box {
+  background:var(--card); border-radius:12px; box-shadow:0 8px 32px rgba(0,0,0,.2);
+  width:90%; max-width:720px; max-height:75vh; overflow-y:auto; margin-bottom:40px;
+}
+.modal-header {
+  display:flex; justify-content:space-between; align-items:center;
+  padding:16px 24px; border-bottom:1px solid var(--border);
+  position:sticky; top:0; background:var(--card); z-index:1; border-radius:12px 12px 0 0;
+}
+.modal-header h3 { font-size:16px; }
+.modal-header.arrest h3 { color:var(--arrest); }
+.modal-header.prosecute h3 { color:var(--prosecute); }
+.modal-close {
+  background:none; border:none; font-size:22px; cursor:pointer; color:var(--text2);
+  width:32px; height:32px; border-radius:6px; display:flex; align-items:center; justify-content:center;
+}
+.modal-close:hover { background:#f1f5f9; color:var(--text); }
+.modal-body { padding:20px 24px 24px; font-size:14px; line-height:2; }
+.modal-body .xref { pointer-events:auto; }
+.modal-body .nest-note {
+  margin-top:12px; padding:10px 14px; background:var(--ref-bg);
+  border-left:3px solid var(--ref); font-size:13px; color:#92400e; border-radius:0 6px 6px 0;
+}
+
+/* ── Chapter Header ── */
+.chapter {
+  font-size:18px; font-weight:700; margin:32px 0 16px; padding-bottom:8px;
+  border-bottom:2px solid var(--border); color:#334155;
+}
+
+/* ── Tree Analysis ── */
+.tree-block {
+  background:var(--card); border-radius:var(--radius); box-shadow:var(--shadow);
+  padding:20px 24px; margin-bottom:20px; overflow-x:auto;
+  font-family:"SF Mono","Fira Code","Consolas","PingFang SC",monospace;
+  font-size:12.5px; line-height:1.85; white-space:pre;
+  border-left:4px solid var(--arrest);
+}
+.tree-block.pt { border-left-color:var(--prosecute); }
+.tree-block.cp { border-left-color:#059669; }
+.tree-block .hl { color:var(--arrest); font-weight:700; }
+.tree-block .hlp { color:var(--prosecute); font-weight:700; }
+.tree-block .rf { color:var(--ref); }
+.tree-block .wn { color:#dc2626; }
+.tree-block .cm { color:var(--text2); font-style:italic; }
+
+/* ── Tables ── */
+.cmp-table {
+  width:100%; border-collapse:collapse; background:var(--card);
+  border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden;
+  font-size:13px; margin:16px 0 24px;
+}
+.cmp-table th { background:#1e293b; color:#fff; padding:10px 14px; text-align:left; font-weight:600; }
+.cmp-table td { padding:10px 14px; border-bottom:1px solid var(--border); vertical-align:top; }
+.cmp-table tr:last-child td { border-bottom:none; }
+.cmp-table .cl { font-weight:600; color:var(--arrest); width:22%; }
+
+.tips-table { width:100%; border-collapse:collapse; font-size:13px; }
+.tips-table th { background:#f1f5f9; padding:8px 12px; text-align:left; font-weight:600; }
+.tips-table td { padding:8px 12px; border-bottom:1px solid var(--border); vertical-align:top; }
+.tips-table tr:last-child td { border-bottom:none; }
+
+.badge { display:inline-block; font-size:11px; padding:1px 7px; border-radius:3px; font-weight:600; }
+.badge-a { background:var(--arrest-bg); color:var(--arrest); }
+.badge-p { background:var(--prosecute-bg); color:var(--prosecute); }
+.badge-r { background:var(--ref-bg); color:var(--ref); }
+
+.section-title { font-size:20px; font-weight:700; margin:32px 0 16px; }
+.section-desc { font-size:13px; color:var(--text2); margin-bottom:20px; }
+
+footer { margin-top:48px; padding-top:20px; border-top:1px solid var(--border); font-size:12px; color:var(--text2); }
+</style>
+</head>
+<body>
+
+<div id="topnav">
+  <span class="brand">📋 质效标准 · 逐条全文</span>
+  <button class="active" data-tab="tab-arrest">审查逮捕（38条）</button>
+  <button data-tab="tab-prosecute">审查起诉（31条）</button>
+  <button data-tab="tab-tree">嵌套关系导图</button>
+  <button data-tab="tab-tips">辩护实务速查</button>
+</div>
+
+<div id="modal-overlay" class="modal-overlay" onclick="closeModal(event)">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <div class="modal-header" id="modal-header">
+      <h3 id="modal-title"></h3>
+      <button class="modal-close" onclick="closeModalDirect()">&times;</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<main>
+
+<!-- ═══════════════ TAB 1: 审查逮捕 ═══════════════ -->
+<div class="tab active" id="tab-arrest">
+<h1>人民检察院审查逮捕质效标准（试行）</h1>
+<p class="section-desc">高检发办字〔2026〕91号 · 2026年3月31日最高人民检察院第十四届检察委员会第七十三次会议审议通过 · 2026年5月28日印发</p>
+<p class="section-desc">来源：公众号「刑事参考」→ PDF提取并清洗（已修正OCR错字：讯讯逼供→刑讯逼供、不制→不捕、不摘→不捕、不精确→不捕确；已去除重复段落）</p>
+
+<div class="art-card arrest" id="arrest-preface">
+<div class="art-num">序言</div>
+<div class="art-content">
+为完善司法公正实现和评价机制，加强和规范人民检察院审查逮捕工作，推动高质效办好每一个案件，努力让人民群众在每一个司法案件中感受到公平正义，根据《中华人民共和国刑法》、《中华人民共和国刑事诉讼法》和《人民检察院刑事诉讼规则》等有关规定，结合审查逮捕工作实际，制定本标准。
+</div>
+</div>
+
+<div class="chapter">第一章 总体要求</div>
+
+<div class="art-card arrest" id="a1"><div class="art-num">第一条</div><div class="art-title">坚持高质效办好每一个案件</div><div class="art-content">人民检察院办理审查逮捕案件要善于从纷繁复杂的法律事实中准确把握实质法律关系，善于从具体法律条文中深刻领悟法治精神，善于在法理情的有机统一中实现公平正义，做到检察办案质量、效率、效果有机统一于公平正义。</div></div>
+
+<div class="art-card arrest" id="a2"><div class="art-num">第二条</div><div class="art-title">坚持严格依法办案</div><div class="art-content">坚持以事实为根据、以法律为准绳，坚持法律面前人人平等，依法准确适用逮捕条件。根据在案证据，综合认定涉嫌犯罪的事实、情节和可能判处的刑罚，准确把握犯罪嫌疑人的社会危险性，依法作出逮捕或者不捕的决定，履行法律监督职责。</div></div>
+
+<div class="art-card arrest" id="a3"><div class="art-num">第三条</div><div class="art-title">坚持惩罚犯罪与保障人权并重</div><div class="art-content">适用逮捕措施应当秉持客观公正立场，准确认定案件事实和情节，依法惩罚犯罪，发挥逮捕措施在保证刑事诉讼活动正常进行中的重要作用，依法保障犯罪嫌疑人和其他诉讼参与人的合法权利。</div></div>
+
+<div class="art-card arrest" id="a4"><div class="art-num">第四条</div><div class="art-title">坚持全面准确贯彻宽严相济刑事政策</div><div class="art-content">综合考虑涉嫌犯罪的性质、情节、社会危害性、认罪悔罪等情况，依法该严则严、当宽则宽、宽严相济。适用逮捕措施应当与涉嫌犯罪的严重程度相适应。既要防止该捕不捕、轻纵犯罪，也要防止不该捕而捕、构罪即捕。</div></div>
+
+<div class="art-card arrest" id="a5"><div class="art-num">第五条</div><div class="art-title">坚持依法准确把握逮捕标准</div><div class="art-content">加强对审查逮捕案件证据的审查，准确把握逮捕的事实证据条件、刑罚条件和社会危险性条件，避免逮捕标准与起诉标准混同。既不能以审查起诉标准作为逮捕标准，对符合逮捕条件但尚未达到提起公诉标准的犯罪嫌疑人作出不捕决定，也不能降低逮捕标准，将不符合逮捕条件的犯罪嫌疑人予以逮捕。</div></div>
+
+<div class="art-card arrest" id="a6"><div class="art-num">第六条</div><div class="art-title">坚持依法全面履行检察监督职能</div><div class="art-content">办理审查逮捕案件，应当依法监督立案、监督撤案，发现并纠正侦查活动违法、排除非法证据，防范冤错案件，注重发现遗漏犯罪嫌疑人、遗漏犯罪事实，发现并移送其他检察监督线索。</div></div>
+
+<div class="chapter">第二章 逮捕案件质效标准</div>
+
+<div class="art-card arrest" id="a7">
+<div class="art-num">第七条</div><div class="art-title">逮捕案件基本标准</div>
+<div class="art-content">
+符合下列条件的，属于达到逮捕案件基本标准：
+<ol type="（一）">
+<li>有证据证明有犯罪事实，可能判处徒刑以上刑罚，采取取保候审尚不足以防止发生社会危险性；</li>
+<li>证据具有客观性、关联性、合法性；</li>
+<li>适用法律正确；</li>
+<li>诉讼程序合法，办案活动规范；</li>
+<li>依法履行法律监督职责。</li>
+</ol>
+有证据证明犯罪嫌疑人有犯罪事实，可能判处十年有期徒刑以上刑罚，或者有证据证明犯罪嫌疑人有犯罪事实，可能判处徒刑以上刑罚，曾经故意犯罪或者身份不明的审查逮捕案件，同时具备本条第一款第二项至第五项的，符合逮捕案件基本标准。
+<br><br>
+犯罪嫌疑人违反取保候审、监视居住有关规定，情节严重的审查逮捕案件，同时具备本条第一款第二项至第五项的，符合逮捕案件基本标准。
+</div>
+</div>
+
+<div class="art-card arrest" id="a8">
+<div class="art-num">第八条</div><div class="art-title">"有证据证明有犯罪事实"的认定</div>
+<div class="art-content">
+"有证据证明有犯罪事实"是指同时具备下列情形：
+<ol type="（一）">
+<li>有证据证明发生了犯罪事实；</li>
+<li>有证据证明该犯罪事实是犯罪嫌疑人实施的；</li>
+<li>证明犯罪嫌疑人实施犯罪行为的证据已经查证属实。</li>
+</ol>
+犯罪事实既可以是单一犯罪行为的事实，也可以是数个犯罪行为中任何一个犯罪行为的事实，或者多次犯罪中的一次犯罪行为的事实。共同犯罪中，对于已有证据证明有犯罪事实的犯罪嫌疑人，符合逮捕条件的，应当批准或者决定逮捕。
+</div>
+</div>
+
+<div class="art-card arrest" id="a9">
+<div class="art-num">第九条</div><div class="art-title">"可能判处徒刑以上刑罚"的认定</div>
+<div class="art-content">"可能判处徒刑以上刑罚"是指根据已经查明的犯罪事实、情节，依照刑法及有关量刑规范可能对犯罪嫌疑人判处徒刑以上的刑罚。</div>
+</div>
+
+<div class="art-card arrest" id="a10">
+<div class="art-num">第十条</div><div class="art-title">"采取取保候审尚不足以防止发生社会危险性"的认定</div>
+<div class="art-content">
+"采取取保候审尚不足以防止发生社会危险性"是指犯罪嫌疑人符合下列社会危险性情形：
+<ol type="（一）">
+<li>可能实施新的犯罪的；</li>
+<li>有危害国家安全、公共安全或者社会秩序的现实危险的；</li>
+<li>可能毁灭、伪造证据，干扰证人作证或者串供的；</li>
+<li>可能对被害人、举报人、控告人实施打击报复的；</li>
+<li>企图自杀或者逃跑的。</li>
+</ol>
+前款规定的社会危险性的具体情形，应当根据刑事诉讼法、《人民检察院刑事诉讼规则》等有关规定予以认定。
+</div>
+</div>
+
+<div class="art-card arrest" id="a11">
+<div class="art-num">第十一条</div><div class="art-title">社会危险性的审查认定</div>
+<div class="art-content">
+审查认定犯罪嫌疑人是否具有社会危险性，应当以公安机关移送的社会危险性相关证据为依据，并结合犯罪嫌疑人涉嫌犯罪的性质、情节、认罪认罚等情况综合认定。必要时，可以通过讯问犯罪嫌疑人、询问证人等诉讼参与人、听取辩护律师意见等方式，核实相关证据。
+<br><br>
+对于在案证据能够证明犯罪嫌疑人具有社会危险性的，应当审查是否在提请批准逮捕书中专门予以说明。对于在案证据不能证明犯罪嫌疑人具有社会危险性的，人民检察院可以要求公安机关补充移送犯罪嫌疑人具有社会危险性的证据，公安机关没有补充移送的，应当作出不批准逮捕的决定。
+</div>
+</div>
+
+<div class="art-card arrest" id="a12">
+<div class="art-num">第十二条</div><div class="art-title">罪行较轻但情节恶劣的逮捕适用</div>
+<div class="art-content">
+犯罪嫌疑人罪行较轻，可能判处徒刑以上刑罚，但犯罪情节恶劣，社会危险性大，具有下列情形之一的，一般应当予以逮捕：
+<ol type="（一）">
+<li>以妇女、儿童、老年人、残疾人为对象实施暴力犯罪，严重影响人民群众安全感的；</li>
+<li>在食品、药品、医疗、社会保障等领域损害人民群众利益，影响恶劣的；</li>
+<li>其他犯罪情节恶劣、社会危险性大的。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a13">
+<div class="art-num">第十三条</div><div class="art-title">未成年犯罪嫌疑人的审查逮捕</div>
+<div class="art-content">对未成年犯罪嫌疑人审查逮捕，应当根据未成年犯罪嫌疑人涉嫌犯罪的性质、情节、主观恶性、有无监护与社会帮教条件、认罪认罚等情况，综合衡量其社会危险性，严格限制适用逮捕措施。</div>
+</div>
+
+<div class="art-card arrest" id="a14">
+<div class="art-num">第十四条</div><div class="art-title">审查逮捕中的非法证据排除</div>
+<div class="art-content">
+办理审查逮捕案件，应当依照法律和相关规定严格审查证据收集的合法性，发现侦查人员以非法方法收集证据的，应当及时调查核实，具有下列情形之一的，应当依法排除非法证据，不得作为逮捕的依据：
+<ol type="（一）">
+<li>采用刑讯逼供等非法方法收集的犯罪嫌疑人供述和采用暴力、威胁等非法方法收集的证人证言、被害人陈述，或者不能排除采用上述非法方法收集的证据的；</li>
+<li>收集的物证、书证不符合法定程序，可能严重影响司法公正，公安机关不能补正或者无法作出合理解释的。</li>
+</ol>
+审查逮捕中，对于影响审查逮捕的重要证据缺失的，可以要求公安机关及时调取，必要时，检察机关可以调查核实。
+</div>
+</div>
+
+<div class="art-card arrest" id="a15">
+<div class="art-num">第十五条</div><div class="art-title">"适用法律正确"的认定</div>
+<div class="art-content">"适用法律正确"是指根据审查逮捕案件事实、证据，准确认定是否涉嫌犯罪以及涉嫌犯罪的罪名、罪数，准确、完整援引法律条文及司法解释。</div>
+</div>
+
+<div class="art-card arrest" id="a16">
+<div class="art-num">第十六条</div><div class="art-title">特殊逮捕条件的相关定义</div>
+<div class="art-content">
+"可能判处十年有期徒刑以上刑罚"是指根据已经查明的犯罪事实和情节，依照刑法及有关量刑规范可能对犯罪嫌疑人判处十年有期徒刑以上刑罚。
+<br><br>
+"曾经故意犯罪"是指犯罪嫌疑人曾因故意犯罪被人民法院依法作出有罪判决或者裁定并已发生法律效力。曾因涉嫌犯罪被撤销案件或者被不起诉的，不属于"曾经故意犯罪"的情形。
+<br><br>
+"身份不明"是指犯罪嫌疑人不讲真实姓名、住址，且公安机关通过信息系统比对、档案信息比对或者生物识别信息比对等方式确实无法查明犯罪嫌疑人的真实身份。
+<br><br>
+对于被取保候审、监视居住的可能判处徒刑以下刑罚的犯罪嫌疑人，违反取保候审、监视居住规定，严重影响诉讼活动正常进行的，可以予以逮捕。
+</div>
+</div>
+
+<div class="art-card arrest" id="a17">
+<div class="art-num">第十七条</div><div class="art-title">审查逮捕的程序要求</div>
+<div class="art-content">
+办理审查逮捕案件应当符合下列程序要求：
+<ol type="（一）">
+<li>对办理的审查逮捕案件有管辖权；</li>
+<li>依法讯问犯罪嫌疑人；</li>
+<li>依法听取辩护律师意见；</li>
+<li>依法告知当事人诉讼权利、义务，按规定送达法律文书；</li>
+<li>对担任县级以上各级人民代表大会代表的犯罪嫌疑人决定采取逮捕措施的，依法报请许可；</li>
+<li>在法定期限内审结案件，并及时送达法律文书；</li>
+<li>逮捕后需要公安机关继续侦查的案件，制作继续侦查提纲，写明需要继续侦查的事项、理由、侦查方向、需补充收集的证据及其证明作用等，送达公安机关；</li>
+<li>办理涉外、涉港澳台的案件，依法落实向相关部门报告、报备等要求；</li>
+<li>符合其他相关办案程序规定。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a18">
+<div class="art-num">第十八条</div><div class="art-title">管辖</div>
+<div class="art-content">
+办理审查逮捕案件，应当审查案件的管辖是否符合有关规定。经有权决定的上级公安机关指定侦查管辖的案件，由侦查案件公安机关的同级人民检察院负责审查逮捕工作。
+<br><br>
+对于公安机关没有管辖权而提请批准逮捕的案件，人民检察院不予受理，并告知公安机关移送有管辖权的机关依法处理或者报请指定管辖。
+<br><br>
+对于管辖不明而提请批准逮捕的案件，情况紧急的，人民检察院可以先行依法开展审查逮捕工作。犯罪嫌疑人符合逮捕条件、不予羁押可能影响诉讼活动正常进行的，可以在批准逮捕后，告知公安机关依法处理或者报请指定管辖。
+</div>
+</div>
+
+<div class="art-card arrest" id="a19">
+<div class="art-num">第十九条</div><div class="art-title">听取辩护律师意见</div>
+<div class="art-content">
+办理审查逮捕案件，犯罪嫌疑人已经委托辩护律师的，可以听取辩护律师的意见。辩护律师提出要求的，应当听取辩护律师的意见。对辩护律师的意见应当制作笔录，辩护律师提出的书面意见应当附卷。
+<br><br>
+辩护律师提出犯罪嫌疑人不构成犯罪、无社会危险性、不适宜羁押或者侦查活动有违法情形等书面意见的，检察人员应当审查，并在相关文书中说明是否采纳的情况和理由。
+<br><br>
+直接听取辩护律师意见有困难的，可以通过电话、视频等方式听取意见并记录在案，或者通知辩护律师提出书面意见。无法通知或者在指定期限内未提出意见的，应当记录在案。
+</div>
+</div>
+
+<div class="art-card arrest" id="a20">
+<div class="art-num">第二十条</div><div class="art-title">法律监督职责</div>
+<div class="art-content">
+办理审查逮捕案件，应当依法履行法律监督职责，注重在重大、疑难、复杂等案件侦查活动中提出意见建议。具有下列情形之一的，应当依法提出监督意见：
+<ol type="（一）">
+<li>发现公安机关应当立案而不立案或者不应当立案而立案的；</li>
+<li>发现公安机关存在刑讯逼供、非法取证等侦查违法行为的；</li>
+<li>发现遗漏应当逮捕的犯罪嫌疑人或者有遗漏罪行的；</li>
+<li>发现逮捕后公安机关未实质性开展继续侦查的；</li>
+<li>发现侦查人员滥用职权、失职渎职、徇私枉法等职务违法犯罪线索或者民事、行政、公益诉讼检察监督线索，应当移送相关部门的。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a21">
+<div class="art-num">第二十一条</div><div class="art-title">逮捕决定的作出</div>
+<div class="art-content">
+办理审查逮捕案件，应当根据审查情况依法作出逮捕或者不捕的决定，不得直接提出采取取保候审措施的意见。
+<br><br>
+经审查认为符合逮捕条件，但公安机关提请逮捕的罪名不准确的，应当依据审查认定的罪名作出逮捕决定。
+<br><br>
+公安机关申请撤回提请批准逮捕案件的，一般不予同意，并依法作出逮捕或者不捕的决定。
+</div>
+</div>
+
+<div class="art-card arrest" id="a22">
+<div class="art-num">第二十二条</div><div class="art-title">延长侦查羁押期限的审查</div>
+<div class="art-content">
+办理公安机关提请延长侦查羁押期限的案件，应当进行实质化审查。
+<br><br>
+不符合刑事诉讼法延长侦查羁押期限的有关规定，犯罪嫌疑人不再符合逮捕条件或者犯罪嫌疑人没有继续羁押必要的，应当作出不批准延长羁押期限的决定。
+<br><br>
+公安机关在对犯罪嫌疑人执行逮捕后二个月以内未有效开展侦查工作或者侦查取证工作没有实质进展的，可以作出不批准延长侦查羁押期限的决定。
+<br><br>
+犯罪嫌疑人不符合逮捕条件，需要撤销下级人民检察院逮捕决定的，上级人民检察院在作出不批准延长侦查羁押期限决定的同时，应当作出撤销逮捕的决定，或者通知下级人民检察院撤销逮捕。
+</div>
+</div>
+
+<div class="art-card arrest" id="a23">
+<div class="art-num">第二十三条</div><div class="art-title">逮捕案件办案质效不高的情形</div>
+<div class="art-content">
+逮捕案件存在下列情形之一的，属于办案质效不高：
+<ol type="（一）">
+<li>事实认定存在较大瑕疵的；</li>
+<li>证据存在较大瑕疵，应当发现而未发现，或者发现后未要求补正、作出合理解释，或者应当依法排除非法证据而未排除，作为审查逮捕的依据予以逮捕，尚未造成错捕的；</li>
+<li>对可能判处徒刑以上刑罚把握确有不当的；</li>
+<li>未依法讯问犯罪嫌疑人、听取辩护律师意见，或者未依法听取被害人一方意见的；</li>
+<li>审查逮捕超过办案期限的；</li>
+<li>应当履行法律监督职责而未履行的；</li>
+<li>对重大敏感案件风险评估不到位，未按规定报告，处置不当，造成不良影响的；</li>
+<li>法律文书、工作文书制作不规范，存在较大瑕疵的；</li>
+<li>其他严重违反办案规定的情形。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a24">
+<div class="art-num">第二十四条</div><div class="art-title">不合格逮捕案件的情形</div>
+<div class="art-content">
+具有下列情形之一的，属于不合格逮捕案件：
+<ol type="（一）">
+<li>本院没有管辖权而批准或者决定逮捕的，但具有本标准第十八条第三款规定的除外；</li>
+<li>对没有犯罪事实或者具有刑事诉讼法第十六条规定不追究刑事责任情形的人批准或者决定逮捕的；</li>
+<li>逮捕后被撤销案件、不起诉、法院作出无罪判决等，经案件质量评查确认逮捕确有严重错误的；</li>
+<li>其他违反办案规定，造成严重后果或者恶劣影响的。</li>
+</ol>
+</div>
+</div>
+
+<div class="chapter">第三章 不捕案件质效标准</div>
+
+<div class="art-card arrest" id="a25">
+<div class="art-num">第二十五条</div><div class="art-title">不捕案件总体要求</div>
+<div class="art-content">
+人民检察院办理审查逮捕案件，在事实认定、证据审查、法律适用、诉讼程序、法律监督等方面应当符合本标准第二章的相关规定，对不符合逮捕条件的，依法作出不批准逮捕或者不予逮捕决定，并准确适用不捕情形。对不构成犯罪的犯罪嫌疑人，不能以证据不足作出不捕决定或者以不致发生社会危险性作出不捕决定；对证据不足的犯罪嫌疑人，不能以不致发生社会危险性作出不捕决定。
+</div>
+</div>
+
+<div class="art-card arrest" id="a26">
+<div class="art-num">第二十六条</div><div class="art-title">应当作出不捕决定的情形</div>
+<div class="art-content">
+犯罪嫌疑人没有犯罪事实或者具有刑事诉讼法第十六条规定不追究刑事责任情形的，应当作出不捕决定。
+<br><br>
+有证据证明有犯罪事实，但不足以判处徒刑以上刑罚的，应当作出不捕决定。
+</div>
+</div>
+
+<div class="art-card arrest" id="a27">
+<div class="art-num">第二十七条</div><div class="art-title">不属于"有证据证明有犯罪事实"的情形</div>
+<div class="art-content">
+具有下列情形之一的，不属于"有证据证明有犯罪事实"，应当作出不捕决定：
+<ol type="（一）">
+<li>仅有犯罪嫌疑人本人的有罪供述，而无其他证据印证的；</li>
+<li>证明犯罪嫌疑人有罪的主要证据之间存在重大矛盾且难以排除的；</li>
+<li>共同犯罪案件中，同案犯的供述存在重大矛盾，且无其他证据证明犯罪嫌疑人实施了共同犯罪行为的；</li>
+<li>没有直接证据，间接证据不能相互印证的；</li>
+<li>非法证据依法予以排除后，其他证据不足以证明有犯罪事实的；</li>
+<li>现有证据不能证明犯罪嫌疑人达到法定刑事责任年龄的；</li>
+<li>虽有证据证明发生了犯罪事实，但不足以证明犯罪事实是该犯罪嫌疑人实施的；</li>
+<li>其他不足以证明有犯罪事实的情形。</li>
+</ol>
+对于已经符合逮捕条件，但需要进一步补充证据的，不能以案件尚未达到证据确实、充分而作出不捕决定，应当在作出批准逮捕决定的同时，制发继续侦查提纲，并跟踪督促。
+</div>
+</div>
+
+<div class="art-card arrest" id="a28">
+<div class="art-num">第二十八条</div><div class="art-title">罪行较轻、无社会危险性应当不捕的情形</div>
+<div class="art-content">
+犯罪嫌疑人涉嫌的罪行较轻，且没有其他重大犯罪嫌疑，具有下列情形之一，采取取保候审不致发生社会危险性的，应当作出不捕决定：
+<ol type="（一）">
+<li>属于预备犯、中止犯，或者防卫过当，避险过当的；</li>
+<li>主观恶性较小的初犯，共同犯罪中的从犯、胁从犯，犯罪后具有认罪悔罪、自首、立功或者积极退赃，赔偿损失等情节的；</li>
+<li>过失犯罪的犯罪嫌疑人，犯罪后有悔罪表现，有效控制损失或者积极赔偿损失的；</li>
+<li>犯罪嫌疑人与被害人双方根据刑事诉讼法的有关规定达成和解协议，经审查，认为和解系自愿、合法且已经履行或者提供担保的；</li>
+<li>犯罪嫌疑人系未成年人或者在校学生，本人有悔罪表现，其家庭、学校或者所在社区、居民委员会、村民委员会具备监护、帮教条件的；</li>
+<li>犯罪嫌疑人系已满七十五周岁的人；</li>
+<li>采取取保候审不发生社会危险性的其他情形。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a29">
+<div class="art-num">第二十九条</div><div class="art-title">建议监视居住</div>
+<div class="art-content">对符合刑事诉讼法第七十四条第一款规定的犯罪嫌疑人，人民检察院可以作出不批准逮捕决定，并可以建议公安机关采取监视居住措施。</div>
+</div>
+
+<div class="art-card arrest" id="a30">
+<div class="art-num">第三十条</div><div class="art-title">不批准逮捕的理由说明</div>
+<div class="art-content">
+对于不批准逮捕的案件，应当根据具体情形，从以下方面说明理由，并书面送达公安机关：
+<ol type="（一）">
+<li>对于没有犯罪事实、不追究刑事责任或者不符合刑罚条件不批准逮捕的案件，重点围绕不符合犯罪构成要件、不追究刑事责任的具体情形或者不足以判处徒刑以上刑罚说明理由；</li>
+<li>对于证据不足不批准逮捕的案件，重点围绕在案证据情况以及未达到逮捕证明标准说明理由；</li>
+<li>对于不致发生社会危险性不批准逮捕的案件，重点围绕涉嫌犯罪的性质、情节、社会危害程度、认罪悔罪等情况，以及具备取保候审条件，不羁押不致危害社会、妨碍诉讼等说明理由。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a31">
+<div class="art-num">第三十一条</div><div class="art-title">不捕后补充侦查提纲</div>
+<div class="art-content">对于不批准逮捕后需要公安机关进一步补充侦查的案件，人民检察院应当制作补充侦查提纲，写明需要补充侦查的事项、理由、侦查方向、需补充收集的证据及其证明作用等，送达公安机关。</div>
+</div>
+
+<div class="art-card arrest" id="a32">
+<div class="art-num">第三十二条</div><div class="art-title">不捕后的跟踪监督</div>
+<div class="art-content">
+人民检察院对于作出不批准逮捕决定的案件，应当加强对案件的跟踪监督：
+<ol type="（一）">
+<li>对于没有犯罪事实或者犯罪嫌疑人具有刑事诉讼法第十六条规定的不追究刑事责任情形的，应当告知公安机关撤销案件；</li>
+<li>对于有犯罪事实需要追究刑事责任，但不是被立案侦查的犯罪嫌疑人实施，或者共同犯罪案件中部分犯罪嫌疑人不负刑事责任的，应当告知公安机关对有关犯罪嫌疑人终止侦查；</li>
+<li>对因证据不足作出不批准逮捕决定，需要补充侦查的，应当督促公安机关补充侦查取证或者依法作出处理；</li>
+<li>对因不致发生社会危险性或者不足以判处徒刑以上刑罚作出不批准逮捕决定的，应当监督公安机关及时侦查、移送审查起诉。</li>
+</ol>
+具有本条第一款第一项、第二项规定的情形，公安机关在收到不批准逮捕决定书后超过十五日未要求复议、提请复核，也不撤销案件或者终止侦查的，人民检察院应当发出纠正违法通知书并监督纠正。
+</div>
+</div>
+
+<div class="art-card arrest" id="a33">
+<div class="art-num">第三十三条</div><div class="art-title">不捕案件办案质效不高的情形</div>
+<div class="art-content">
+不捕案件存在下列情形之一的，属于办案质效不高：
+<ol type="（一）">
+<li>事实认定、证据审查、法律适用、诉讼程序、法律监督等方面具有本标准第二十三条规定情形的；</li>
+<li>对应当逮捕的犯罪嫌疑人作出不捕决定确有不当的；</li>
+<li>不捕情形适用错误的；</li>
+<li>应当说明不捕的理由而未说明的；</li>
+<li>其他严重违反办案规定的情形。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card arrest" id="a34">
+<div class="art-num">第三十四条</div><div class="art-title">不合格不捕案件的情形</div>
+<div class="art-content">
+具有下列情形之一的，属于不合格不捕案件：
+<ol type="（一）">
+<li>对应当逮捕的犯罪嫌疑人不捕，致使犯罪嫌疑人故意实施新的犯罪，经案件质量评查确认不捕确有严重错误的；</li>
+<li>对应当逮捕的犯罪嫌疑人不捕，致使严重影响诉讼活动正常进行，经案件质量评查确认不捕确有严重错误的；</li>
+<li>上级人民检察院发现下级人民检察院不捕决定错误，在案件事实、证据无变化的情况下改为批准逮捕，经案件质量评查确认不捕确有严重错误的；</li>
+<li>其他违反办案规定，造成严重后果或者恶劣影响的。</li>
+</ol>
+</div>
+</div>
+
+<div class="chapter">第四章 附则</div>
+
+<div class="art-card arrest" id="a35">
+<div class="art-num">第三十五条</div><div class="art-content">本标准作为检察人员依法规范办案的基本依据和案件质量检查、评查的重要参考。</div>
+</div>
+
+<div class="art-card arrest" id="a36">
+<div class="art-num">第三十六条</div><div class="art-title">质效认定的程序与责任</div>
+<div class="art-content">
+认定办案质效不高案件、不合格案件，应当经案件质量评查后，报请检察长或者检察委员会决定。
+<br><br>
+办案单位应当将办案质效不高及不合格情况作为对检察官日常考核评价的重要依据。对办案质效不高及不合格案件反映出的问题，办案单位应当加强总结分析、监督管理、问题整改。
+<br><br>
+坚持谁办案谁负责，谁决定谁负责，对于办案质效不高或者不合格案件，分清个人责任、集体责任、上下级检察机关的责任，全面准确落实司法责任制。
+</div>
+</div>
+
+<div class="art-card arrest" id="a37">
+<div class="art-num">第三十七条</div><div class="art-title">参照适用</div><div class="art-content">国家安全机关、海警机构、监狱等立案侦查的刑事案件和人民检察院直接立案侦查案件、监察机关移送起诉案件的审查逮捕，参照适用本标准。有特殊规定的，从其规定。</div>
+</div>
+
+<div class="art-card arrest" id="a38">
+<div class="art-num">第三十八条</div><div class="art-content">本标准自印发之日起施行。</div>
+</div>
+
+<p style="text-align:right;color:var(--text2);margin-top:16px;">最高人民检察院办公厅 · 2026年5月28日印发</p>
+</div>
+
+<!-- ═══════════════ TAB 2: 审查起诉 ═══════════════ -->
+<div class="tab" id="tab-prosecute">
+<h1>人民检察院审查起诉质效标准（试行）</h1>
+<p class="section-desc">与《审查逮捕质效标准》同日（2026年5月28日）印发，配套施行</p>
+<p class="section-desc">来源：公众号「法律人那些事」→ 图片后附文字版逐字提取</p>
+
+<div class="art-card prosecute" id="prosecute-preface">
+<div class="art-num">序言</div>
+<div class="art-content">
+为完善司法公正实现和评价机制，加强和规范人民检察院审查起诉工作，推动高质效办好每一个案件，努力让人民群众在每一个司法案件中感受到公平正义，根据《中华人民共和国刑法》、《中华人民共和国刑事诉讼法》、《人民检察院刑事诉讼规则》等有关规定，结合审查起诉工作实际，制定本标准。
+</div>
+</div>
+
+<div class="chapter">第一章 总体要求</div>
+
+<div class="art-card prosecute" id="p1"><div class="art-num">第一条</div><div class="art-title">坚持高质效办好每一个案件</div><div class="art-content">人民检察院办理审查起诉案件要善于从纷繁复杂的法律事实中准确把握实质法律关系，善于从具体法律条文中深刻领悟法治精神，善于在法理情的有机统一中实现公平正义，做到检察办案质量、效率、效果有机统一于公平正义。</div></div>
+
+<div class="art-card prosecute" id="p2"><div class="art-num">第二条</div><div class="art-title">坚持严格依法办案</div><div class="art-content">以事实为根据，以法律为准绳，客观公正地审查案件，依法排除非法证据，补正瑕疵证据，构建以证据为核心的刑事指控体系，确保案件事实清楚，证据确实、充分，犯罪性质和罪名认定准确。</div></div>
+
+<div class="art-card prosecute" id="p3"><div class="art-num">第三条</div><div class="art-title">强化诉讼监督</div><div class="art-content">依法对侦查活动、审判活动实行法律监督，对确有错误的判决、裁定，依法提出抗诉；对侦查、审判中的违法情形，依法提出纠正意见。</div></div>
+
+<div class="chapter">第二章 审查案件</div>
+
+<div class="art-card prosecute" id="p4">
+<div class="art-num">第四条</div><div class="art-title">全面审查案件</div>
+<div class="art-content">
+人民检察院应当全面审查影响定罪量刑的全部事实、情节，重点审查以下内容：
+<ol type="（一）">
+<li>犯罪嫌疑人的身份、刑事责任能力；</li>
+<li>犯罪事实是否清楚，证据是否确实、充分；</li>
+<li>犯罪性质和罪名的认定是否正确；</li>
+<li>有无遗漏罪行和其他应当追究刑事责任的人；</li>
+<li>是否属于不应追究刑事责任的；</li>
+<li>有无附带民事诉讼；</li>
+<li>侦查活动是否合法。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card prosecute" id="p5">
+<div class="art-num">第五条</div><div class="art-title">准确认定犯罪事实</div>
+<div class="art-content">审查认定犯罪事实应当客观全面，全面审查证据的客观性、关联性、合法性，对证据的证明力进行综合分析判断，排除合理怀疑，确保认定的每一事实均有证据支持。</div>
+</div>
+
+<div class="art-card prosecute" id="p6">
+<div class="art-num">第六条</div><div class="art-title">准确认定犯罪性质和罪名</div>
+<div class="art-content">应当根据犯罪构成要件，结合案件事实、证据、法律及相关司法解释，准确认定犯罪性质，精准确定罪名。
+<br><br>
+对于涉及此罪与彼罪、一罪与数罪等疑难复杂问题，应当加强分析论证，必要时提请检察官联席会议讨论或者报请检察长、检察委员会决定。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p7">
+<div class="art-num">第七条</div><div class="art-title">准确认定量刑情节</div>
+<div class="art-content">全面审查法定量刑情节和酌定量刑情节，特别是自首、立功、认罪认罚、累犯、主从犯等对量刑有重大影响的情节。
+<br><br>
+对量刑情节的认定应当有证据证实，并在审查报告中予以分析论证。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p8">
+<div class="art-num">第八条</div><div class="art-title">构建证据体系</div>
+<div class="art-content">围绕犯罪构成要件和量刑事实，全面梳理、分析、排列证据，形成证据链条完整、证据之间相互印证、事实认定唯一的刑事指控证据体系。
+<br><br>
+证据的收集、固定、审查、运用应当遵守法定程序。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p9">
+<div class="art-num">第九条</div><div class="art-title">排除非法证据</div>
+<div class="art-content">
+严格依照刑事诉讼法和"两高三部"《关于办理刑事案件严格排除非法证据若干问题的规定》等规定，对采用刑讯逼供等非法方法收集的犯罪嫌疑人、被告人供述和采用暴力、威胁等非法方法收集的证人证言、被害人陈述，应当依法予以排除。
+<br><br>
+收集物证、书证不符合法定程序，可能严重影响司法公正的，应当要求侦查机关补正或者作出合理解释；不能补正或者作出合理解释的，对该证据应当予以排除。
+<br><br>
+在审查起诉阶段排除非法证据的，应当在审查报告中说明情况，并将排除非法证据的有关情况记录在案。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p10">
+<div class="art-num">第十条</div><div class="art-title">及时收集、固定证据</div>
+<div class="art-content">发现侦查机关应当收集、固定而未收集、固定的证据，特别是可能影响定罪量刑的证据，应当要求侦查机关补充收集、固定或者自行收集、固定。</div>
+</div>
+
+<div class="art-card prosecute" id="p11">
+<div class="art-num">第十一条</div><div class="art-title">听取意见</div>
+<div class="art-content">人民检察院审查案件，应当讯问犯罪嫌疑人，听取辩护人或者值班律师、被害人及其诉讼代理人的意见，并记录在案。
+<br><br>
+辩护人或者值班律师、被害人及其诉讼代理人提出书面意见的，应当附卷。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p12">
+<div class="art-num">第十二条</div><div class="art-title">羁押必要性审查</div>
+<div class="art-content">犯罪嫌疑人被逮捕后，人民检察院仍应当对羁押的必要性进行审查。对于不需要继续羁押的，应当建议予以释放或者变更强制措施。有关机关应当在十日以内将处理情况通知人民检察院。</div>
+</div>
+
+<div class="art-card prosecute" id="p13">
+<div class="art-num">第十三条</div><div class="art-title">办案期限</div>
+<div class="art-content">严格遵守刑事诉讼法规定的办案期限，提高办案效率。对于符合速裁程序、简易程序条件的案件，应当依法适用，及时办理。</div>
+</div>
+
+<div class="chapter">第三章 提起公诉</div>
+
+<div class="art-card prosecute" id="p14">
+<div class="art-num">第十四条</div><div class="art-title">提起公诉的条件</div>
+<div class="art-content">人民检察院认为犯罪嫌疑人的犯罪事实已经查清，证据确实、充分，依法应当追究刑事责任的，应当作出起诉决定，按照审判管辖的规定，向人民法院提起公诉。</div>
+</div>
+
+<div class="art-card prosecute" id="p15">
+<div class="art-num">第十五条</div><div class="art-title">起诉书的制作</div>
+<div class="art-content">
+起诉书应当做到：
+<ol type="（一）">
+<li>被告人的基本情况准确无误；</li>
+<li>指控的犯罪事实清楚，叙述详略得当，重点突出；</li>
+<li>认定犯罪事实的证据确实、充分；</li>
+<li>起诉的罪名准确，法律适用正确；</li>
+<li>量刑情节表述客观全面。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card prosecute" id="p16">
+<div class="art-num">第十六条</div><div class="art-title">量刑建议</div>
+<div class="art-content">
+人民检察院向人民法院提起公诉，一般应当提出量刑建议。提出量刑建议应当全面、客观，充分考虑量刑情节，阐明量刑建议的理由和依据。
+<br><br>
+对于认罪认罚案件，应当在审查起诉阶段告知犯罪嫌疑人诉讼权利和认罪认罚的法律规定，听取犯罪嫌疑人、辩护人或者值班律师、被害人及其诉讼代理人的意见，并记录在案。犯罪嫌疑人认罪认罚的，应当在辩护人或者值班律师在场的情况下签署认罪认罚具结书。
+</div>
+</div>
+
+<div class="chapter">第四章 不起诉</div>
+
+<div class="art-card prosecute" id="p17">
+<div class="art-num">第十七条</div><div class="art-title">不起诉的种类</div>
+<div class="art-content">
+不起诉分为：
+<ol type="（一）">
+<li>法定不起诉；</li>
+<li>证据不足不起诉（存疑不起诉）；</li>
+<li>相对不起诉（酌定不起诉）；</li>
+<li>附条件不起诉（仅适用于未成年人刑事案件）。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card prosecute" id="p18">
+<div class="art-num">第十八条</div><div class="art-title">法定不起诉的适用</div>
+<div class="art-content">犯罪嫌疑人没有犯罪事实，或者有刑事诉讼法第十六条规定的情形之一的，人民检察院应当作出不起诉决定。</div>
+</div>
+
+<div class="art-card prosecute" id="p19">
+<div class="art-num">第十九条</div><div class="art-title">证据不足不起诉的适用</div>
+<div class="art-content">对于二次补充侦查的案件，人民检察院仍然认为证据不足，不符合起诉条件的，应当作出不起诉决定。
+<br><br>
+对于经过一次补充侦查的案件，认为证据不足，不符合起诉条件，且没有再次退回补充侦查必要的，经检察长批准，可以作出不起诉决定。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p20">
+<div class="art-num">第二十条</div><div class="art-title">相对不起诉的适用</div>
+<div class="art-content">犯罪情节轻微，依照刑法规定不需要判处刑罚或者免除刑罚的，人民检察院可以作出不起诉决定。
+<br><br>
+适用相对不起诉，应当综合考虑犯罪嫌疑人的年龄、性格、经历、犯罪情节、犯罪后的表现等因素，严格依法把握适用条件。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p21">
+<div class="art-num">第二十一条</div><div class="art-title">附条件不起诉的适用</div>
+<div class="art-content">对于未成年人涉嫌刑法分则第四章、第五章、第六章规定的犯罪，可能判处一年有期徒刑以下刑罚，符合起诉条件，但有悔罪表现的，人民检察院可以作出附条件不起诉决定。</div>
+</div>
+
+<div class="art-card prosecute" id="p22">
+<div class="art-num">第二十二条</div><div class="art-title">不起诉决定的宣告、送达和后续处理</div>
+<div class="art-content">
+不起诉的决定，应当公开宣布，并且将不起诉决定书送达被不起诉人和他的所在单位。如果被不起诉人在押，应当立即释放。
+<br><br>
+决定不起诉的案件，人民检察院应当同时对侦查中查封、扣押、冻结的财物解除查封、扣押、冻结。对被不起诉人需要给予行政处罚、处分或者需要没收其违法所得的，人民检察院应当提出检察意见，移送有关主管机关处理。有关主管机关应当将处理结果及时通知人民检察院。
+</div>
+</div>
+
+<div class="chapter">第五章 法律监督</div>
+
+<div class="art-card prosecute" id="p23">
+<div class="art-num">第二十三条</div><div class="art-title">侦查活动监督</div>
+<div class="art-content">人民检察院在审查起诉中，发现侦查人员以非法方法收集证据的，应当依法提出纠正意见。构成犯罪的，依法追究刑事责任。
+<br><br>
+对于侦查活动中的违法情形，根据情节轻重，可以分别采取口头纠正、发出纠正违法通知书、追究刑事责任等方式进行监督。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p24">
+<div class="art-num">第二十四条</div><div class="art-title">审判活动监督</div>
+<div class="art-content">人民检察院发现人民法院审理案件违反法律规定的诉讼程序，有权向人民法院提出纠正意见。</div>
+</div>
+
+<div class="art-card prosecute" id="p25">
+<div class="art-num">第二十五条</div><div class="art-title">刑事抗诉</div>
+<div class="art-content">
+人民检察院认为本级人民法院第一审的判决、裁定确有错误的时候，应当向上一级人民法院提出抗诉。
+<br><br>
+被害人及其法定代理人不服地方各级人民法院第一审的判决的，自收到判决书后五日以内，有权请求人民检察院提出抗诉。人民检察院自收到被害人及其法定代理人的请求后五日以内，应当作出是否抗诉的决定并且答复请求人。
+</div>
+</div>
+
+<div class="chapter">第六章 办案质效评价</div>
+
+<div class="art-card prosecute" id="p26">
+<div class="art-num">第二十六条</div><div class="art-title">高质效案件的基本要求</div>
+<div class="art-content">
+高质效的审查起诉案件应当做到：
+<ol type="（一）">
+<li>事实认定清楚，证据确实、充分；</li>
+<li>定性准确，量刑适当；</li>
+<li>程序合法，文书规范；</li>
+<li>效果良好，案结事了。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card prosecute" id="p27">
+<div class="art-num">第二十七条</div><div class="art-title">办案质效不高案件的情形</div>
+<div class="art-content">
+审查起诉案件有下列情形之一的，属于办案质效不高：
+<ol type="（一）">
+<li>因审查不细、把关不严，造成事实认定、定性出现偏差，但未造成严重后果的；</li>
+<li>提起公诉后被人民法院判决改变定性、单处罚金或者免予刑事处罚，且非因新出现证据或量刑情节等客观原因造成的；</li>
+<li>应当提出抗诉而未提出，或者不应当提出抗诉而提出，被上级人民检察院撤回抗诉的；</li>
+<li>因审查不细，遗漏罪行或犯罪事实的；</li>
+<li>应当排除的非法证据没有排除，影响案件质量，但未造成严重后果的；</li>
+<li>办案程序存在明显瑕疵的；</li>
+<li>因办案不当引发涉检信访，经核查确有过错的；</li>
+<li>其他可以认定为办案质效不高的情形。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card prosecute" id="p28">
+<div class="art-num">第二十八条</div><div class="art-title">不合格案件的情形</div>
+<div class="art-content">
+审查起诉案件有下列情形之一的，属于不合格案件：
+<ol type="（一）">
+<li>认定事实或者适用法律错误，导致错误起诉或者错误不起诉的；</li>
+<li>提起公诉后因证据不足、指控的犯罪不能成立，人民法院作出无罪判决，并经分析研判、质量评查，确属检察环节把关不严造成的；</li>
+<li>因事实、证据认定错误，导致抗诉错误的；</li>
+<li>严重违反法定程序，或者存在刑讯逼供等严重违法取证行为，导致案件处理错误的；</li>
+<li>因办案人员主观故意或者重大过失，导致案件处理出现严重错误，造成恶劣社会影响的；</li>
+<li>其他可以认定为不合格案件的情形。</li>
+</ol>
+</div>
+</div>
+
+<div class="art-card prosecute" id="p29">
+<div class="art-num">第二十九条</div><div class="art-title">质量评查</div>
+<div class="art-content">人民检察院应当建立健全审查起诉案件质量评查机制，定期组织对本院办理的审查起诉案件进行评查，重点评查不诉案件、撤回起诉案件、无罪判决案件、涉检信访案件等。
+<br><br>
+评查结果应当作为检察官考核评价的重要依据。
+</div>
+</div>
+
+<div class="chapter">第七章 附则</div>
+
+<div class="art-card prosecute" id="p30">
+<div class="art-num">第三十条</div><div class="art-title">适用范围</div>
+<div class="art-content">本标准适用于检察机关办理的各类刑事案件的审查起诉工作。
+<br><br>
+对于监察机关移送起诉的案件，除适用监察法有关规定外，审查起诉工作参照本标准执行。
+</div>
+</div>
+
+<div class="art-card prosecute" id="p31">
+<div class="art-num">第三十一条</div><div class="art-content">本标准自印发之日起施行。</div>
+</div>
+
+</div>
+
+<!-- ═══════════════ TAB 3: 嵌套关系导图 ═══════════════ -->
+<div class="tab" id="tab-tree">
+  <p class="section-desc">以下基于逐条全文，梳理法条之间的嵌套/解释/引用关系。点击蓝色条文编号可直接弹窗查看被引用法条的全文。</p>
+
+  <h2 class="section-title"><span class="badge badge-a">审查逮捕</span> 核心嵌套关系</h2>
+
+  <div class="tree-block">
+<span class="hl">第七条【逮捕基本标准】</span> 第一款（一）三个子条件 + 第（二）至（五）四个辅助要件
+
+<span class="rf">第（一）项「有证据证明有犯罪事实」的定义</span>
+│
+├── <span class="xref" onclick="showArticle('arrest',8)">第八条</span> 正面三个条件：
+│   （一）有证据证明发生了犯罪事实
+│   （二）有证据证明该犯罪事实是犯罪嫌疑人实施的
+│   （三）证明犯罪嫌疑人实施犯罪行为的证据已经查证属实
+│   犯罪事实可以是单一行为、数个之一或多次之一；共同犯罪中对已有证据者应捕
+│
+│   <span class="rf">反面清单（不属于该情形）</span>
+│   └── <span class="xref" onclick="showArticle('arrest',27)">第二十七条</span> 八种排除情形：
+│       （一）仅有本人有罪供述，无其他印证
+│       （二）主要证据间存在重大矛盾且难以排除
+│       （三）同案犯供述重大矛盾，无其他证据
+│       （四）无直接证据，间接证据不能相互印证
+│       （五）非法证据排除后，其他证据不足
+│       （六）不能证明达到法定刑事责任年龄
+│       （七）不足以证明是该嫌疑人实施
+│       （八）其他不足以证明的情形
+│       ⚠ 第二款：符合逮捕条件但需补证的→批准逮捕+继续侦查提纲，
+│         不得以"未达证据确实充分"而作出不捕决定
+
+<span class="rf">第（一）项「可能判处徒刑以上刑罚」的定义</span>
+├── <span class="xref" onclick="showArticle('arrest',9)">第九条</span>：根据已查明事实+情节+刑法+量刑规范→徒刑以上
+└── 反面：<span class="xref" onclick="showArticle('arrest',26)">第二十六条</span>第二款——不足以判处徒刑以上刑罚→应当不捕
+
+<span class="rf">第（一）项「取保候审尚不足以防止发生社会危险性」的定义</span>
+│
+├── <span class="xref" onclick="showArticle('arrest',10)">第十条</span> 五种法定社会危险性情形：
+│   （一）可能实施新的犯罪
+│   （二）危害国家安全/公共安全/社会秩序的现实危险
+│   （三）可能毁灭伪造证据/干扰证人/串供
+│   （四）可能打击报复被害人/举报人/控告人
+│   （五）企图自杀或者逃跑
+│
+├── <span class="xref" onclick="showArticle('arrest',11)">第十一条</span> 社会危险性认定方法：
+│   以公安移送的社会危险性证据为依据+综合犯罪性质/情节/认罪认罚
+│   公安承担举证责任——不能证明→应当不批准逮捕
+│
+├── <span class="xref" onclick="showArticle('arrest',12)">第十二条</span>（罪行轻但情节恶劣）：一般应当逮捕的三种情形
+├── <span class="xref" onclick="showArticle('arrest',13)">第十三条</span>（未成年人）：严格限制适用逮捕
+│
+└── <span class="rf">反面（无社会危险性→应当不捕）</span>
+    └── <span class="xref" onclick="showArticle('arrest',28)">第二十八条</span> 七种应当不捕情形：
+        （一）预备犯/中止犯/防卫过当/避险过当
+        （二）初犯/从犯/胁从犯+认罪悔罪/自首/立功/退赃/赔偿
+        （三）过失犯罪+悔罪+控制损失/赔偿
+        （四）刑事和解（自愿合法+已履行或担保）
+        （五）未成年人/在校学生+悔罪+监护帮教条件
+        （六）已满七十五周岁
+        （七）其他不发生社会危险性
+
+<span class="rf">第（二）项「证据客观性、关联性、合法性」的保障</span>
+└── <span class="xref" onclick="showArticle('arrest',14)">第十四条</span> 逮捕阶段非法证据排除
+
+<span class="rf">第（三）项「适用法律正确」的定义</span>
+└── <span class="xref" onclick="showArticle('arrest',15)">第十五条</span>
+
+<span class="rf">第（四）项「诉讼程序合法」的具体要求</span>
+├── <span class="xref" onclick="showArticle('arrest',17)">第十七条</span> 九项程序要求
+│   ├── 管辖权细化：<span class="xref" onclick="showArticle('arrest',18)">第十八条</span>
+│   └── 听取律师意见细则：<span class="xref" onclick="showArticle('arrest',19)">第十九条</span>
+
+<span class="rf">第（五）项「依法履行法律监督职责」的具体展开</span>
+└── <span class="xref" onclick="showArticle('arrest',20)">第二十条</span> 五种监督情形
+
+<span class="hl">第七条第二款【特殊逮捕】（十年以上/曾故意犯罪/身份不明）</span>
+│   只需满足第一款第（二）至（五）项，免除社会危险性证明
+│
+├── <span class="xref" onclick="showArticle('arrest',16)">第十六条</span> 逐一定义「十年以上」「曾经故意犯罪」「身份不明」
+└── 违反取保/监视居住→第十六条第四款（徒刑以下也可捕）
+  </div>
+
+  <h2 class="section-title"><span class="badge badge-a">审查逮捕</span> 质效评价嵌套关系</h2>
+  <div class="tree-block">
+<span class="hl">第二十三条【逮捕质效不高】九种情形</span>
+│   第（二）项"应当排除非法证据而未排除"→<span class="xref" onclick="showArticle('arrest',14)">第十四条</span>
+│   第（三）项"徒刑以上把握不当"→<span class="xref" onclick="showArticle('arrest',9)">第九条</span>
+│   第（四）项"未讯问/未听取意见"→<span class="xref" onclick="showArticle('arrest',17)">第十七条</span>
+│   第（六）项"应监督未监督"→<span class="xref" onclick="showArticle('arrest',20)">第二十条</span>
+
+<span class="hl">第二十四条【不合格逮捕】四种情形</span>
+│   第（一）项例外→<span class="xref" onclick="showArticle('arrest',18)">第十八条</span>第三款（管辖不明紧急情形）
+│   第（二）项→刑事诉讼法第十六条
+
+<span class="hl">第三十三条【不捕质效不高】</span>
+│   第（一）项→引用<span class="xref" onclick="showArticle('arrest',23)">第二十三条</span>全部情形
+│   第（三）项→对应<span class="xref" onclick="showArticle('arrest',25)">第二十五条</span>"准确适用不捕情形"
+  </div>
+
+  <h2 class="section-title"><span class="badge badge-p">审查起诉</span> 核心嵌套关系</h2>
+  <div class="tree-block pt">
+<span class="hlp">第二条【总纲：严格依法办案】</span>
+│   依法排除非法证据 + 补正瑕疵证据 + 构建以证据为核心的刑事指控体系
+│   确保：事实清楚 + 证据确实充分 + 定性准确
+│
+├── 排除非法证据→<span class="xref" onclick="showArticle('prosecute',9)">第九条</span>
+├── 证据体系→<span class="xref" onclick="showArticle('prosecute',8)">第八条</span>（证据链条完整+相互印证+事实认定唯一）
+└── 补充证据→<span class="xref" onclick="showArticle('prosecute',10)">第十条</span>
+
+<span class="hlp">第四条【全面审查】七项重点</span>
+│   第（二）项→<span class="xref" onclick="showArticle('prosecute',5)">第五条</span>事实认定+<span class="xref" onclick="showArticle('prosecute',8)">第八条</span>证据体系
+│   第（三）项→<span class="xref" onclick="showArticle('prosecute',6)">第六条</span>罪名认定（疑难→检察官联席会→检察长→检委会）
+│   第（五）项→<span class="xref" onclick="showArticle('prosecute',18)">第十八条</span>法定不诉/刑诉法第16条
+│   第（七）项→<span class="xref" onclick="showArticle('prosecute',23)">第二十三条</span>侦查监督
+
+<span class="hlp">第七条【量刑情节】</span>
+│   须有证据支持（第二款）
+│   体现于→<span class="xref" onclick="showArticle('prosecute',15)">第十五条</span>起诉书第（五）项+<span class="xref" onclick="showArticle('prosecute',16)">第十六条</span>量刑建议
+
+<span class="hlp">第十四条【提起公诉三条件】</span>
+│   条件① 犯罪事实已经查清→<span class="xref" onclick="showArticle('prosecute',4)">第四条</span>第（二）项+<span class="xref" onclick="showArticle('prosecute',5)">第五条</span>（排除合理怀疑）
+│   条件② 证据确实、充分→<span class="xref" onclick="showArticle('prosecute',8)">第八条</span>（证据体系）
+│   条件③ 依法应当追刑责
+
+<span class="hlp">第十七条【不起诉种类总纲】</span>
+├── <span class="xref" onclick="showArticle('prosecute',18)">第十八条</span> 法定不起诉（无犯罪事实/刑诉法第16条→应当不诉）
+├── <span class="xref" onclick="showArticle('prosecute',19)">第十九条</span> 存疑不起诉（二次退补仍不足→应当不诉；一次退补+无必要→检察长批准可不诉）
+├── <span class="xref" onclick="showArticle('prosecute',20)">第二十条</span> 相对不起诉（情节轻微+不需要判处刑罚/免除刑罚→可以不诉；六项综合因素）
+└── <span class="xref" onclick="showArticle('prosecute',21)">第二十一条</span> 附条件不起诉（仅未成年人）
+
+<span class="hlp">第二十二条【不起诉后续处理】</span>
+│   公开宣布+送达+释放在押；解除查扣冻；检察意见移送（刑行衔接）
+  </div>
+
+  <h2 class="section-title"><span class="badge badge-p">审查起诉</span> 质效评价嵌套关系</h2>
+  <div class="tree-block pt">
+<span class="hlp">第二十七条【质效不高】八种情形</span>
+│   第（一）（四）项→<span class="xref" onclick="showArticle('prosecute',4)">第四条</span>全面审查+<span class="xref" onclick="showArticle('prosecute',5)">第五条</span>事实认定
+│   第（二）项→<span class="xref" onclick="showArticle('prosecute',6)">第六条</span>定性+<span class="xref" onclick="showArticle('prosecute',16)">第十六条</span>量刑建议
+│   第（三）项→<span class="xref" onclick="showArticle('prosecute',25)">第二十五条</span>抗诉
+│   第（五）项→<span class="xref" onclick="showArticle('prosecute',9)">第九条</span>排非
+│   第（六）项→<span class="xref" onclick="showArticle('prosecute',13)">第十三条</span>办案期限+<span class="xref" onclick="showArticle('prosecute',15)">第十五条</span>文书规范
+
+<span class="hlp">第二十八条【不合格案件】六种情形</span>
+│   第（一）项→<span class="xref" onclick="showArticle('prosecute',14)">第十四条</span>起诉条件+<span class="xref" onclick="showArticle('prosecute',18)">第十八至二十一条</span>不诉条件
+│   第（二）项→<span class="xref" onclick="showArticle('prosecute',14)">第十四条</span>起诉标准+<span class="xref" onclick="showArticle('prosecute',8)">第八条</span>证据体系
+│   第（三）项→<span class="xref" onclick="showArticle('prosecute',25)">第二十五条</span>抗诉
+│   第（四）项→<span class="xref" onclick="showArticle('prosecute',9)">第九条</span>排非义务根本违反
+
+<span class="hlp">第二十九条【质量评查】</span>
+│   重点评查四类：不诉案件/撤回起诉/无罪判决/涉检信访
+│   评查结果作为检察官考核评价依据
+  </div>
+
+  <h2 class="section-title">两份文件关键对照</h2>
+  <table class="cmp-table">
+    <tr><th style="width:24%">对照维度</th><th style="width:38%"><span class="badge badge-a">审查逮捕</span></th><th style="width:38%"><span class="badge badge-p">审查起诉</span></th></tr>
+    <tr><td class="cl">证明标准</td><td><span class="xref" onclick="showArticle('arrest',8)">第八条</span> "有证据证明有犯罪事实"</td><td><span class="xref" onclick="showArticle('prosecute',8)">第八条</span> "证据确实、充分"（排除合理怀疑）</td></tr>
+    <tr><td class="cl">标准区分原则</td><td><span class="xref" onclick="showArticle('arrest',5)">第五条</span>：逮捕标准≠起诉标准；<span class="xref" onclick="showArticle('arrest',27)">第二十七条</span>第二款：不得以"未达确实充分"不捕</td><td><span class="xref" onclick="showArticle('prosecute',14)">第十四条</span>：必须达到"确实充分"</td></tr>
+    <tr><td class="cl">排非条款</td><td><span class="xref" onclick="showArticle('arrest',14)">第十四条</span>（逮捕阶段排非）</td><td><span class="xref" onclick="showArticle('prosecute',9)">第九条</span>（审查起诉阶段排非，引"两高三部"排非规定）</td></tr>
+    <tr><td class="cl">不捕/不诉类型</td><td><span class="xref" onclick="showArticle('arrest',26)">第二十六条</span>法定不捕 + <span class="xref" onclick="showArticle('arrest',27)">第二十七条</span>证据不足不捕 + <span class="xref" onclick="showArticle('arrest',28)">第二十八条</span>无危险性不捕</td><td><span class="xref" onclick="showArticle('prosecute',18)">第十八条</span>法定不诉 + <span class="xref" onclick="showArticle('prosecute',19)">第十九条</span>存疑不诉 + <span class="xref" onclick="showArticle('prosecute',20)">第二十条</span>相对不诉 + <span class="xref" onclick="showArticle('prosecute',21)">第二十一条</span>附条件不诉</td></tr>
+    <tr><td class="cl">质效不高条款</td><td><span class="xref" onclick="showArticle('arrest',23)">第二十三条</span>（逮捕9种）+ <span class="xref" onclick="showArticle('arrest',33)">第三十三条</span>（不捕5种）</td><td><span class="xref" onclick="showArticle('prosecute',27)">第二十七条</span>（8种）</td></tr>
+    <tr><td class="cl">不合格条款</td><td><span class="xref" onclick="showArticle('arrest',24)">第二十四条</span>（逮捕4种）+ <span class="xref" onclick="showArticle('arrest',34)">第三十四条</span>（不捕4种）</td><td><span class="xref" onclick="showArticle('prosecute',28)">第二十八条</span>（6种）</td></tr>
+    <tr><td class="cl">评查与责任</td><td><span class="xref" onclick="showArticle('arrest',36)">第三十六条</span>：检察长/检委会决定+谁办案谁负责</td><td><span class="xref" onclick="showArticle('prosecute',29)">第二十九条</span>：质量评查→考核评价依据</td></tr>
+    <tr><td class="cl">适用范围</td><td><span class="xref" onclick="showArticle('arrest',37)">第三十七条</span>：国安/海警/监狱/自侦/监察委</td><td><span class="xref" onclick="showArticle('prosecute',30)">第三十条</span>：各类刑事案件+监察委（参照执行）</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════ TAB 4: 辩护实务速查 ═══════════════ -->
+<div class="tab" id="tab-tips">
+  <h2 class="section-title">⚡ 刑辩实务要点速查</h2>
+  <p class="section-desc">点击条文编号可弹窗查看该条全文</p>
+
+  <h3><span class="badge badge-a">逮捕阶段</span> 八个辩护场景</h3>
+  <table class="tips-table" style="margin-bottom:24px">
+    <tr><th style="width:22%">辩护场景</th><th style="width:38%">对应条款</th><th style="width:40%">操作要点</th></tr>
+    <tr>
+      <td>无证据/证据不足</td>
+      <td><span class="xref" onclick="showArticle('arrest',8)">第八条</span> + <span class="xref" onclick="showArticle('arrest',27)">第二十七条</span></td>
+      <td>核查是否符合第二十七条八种排除情形之任一。特别注意：仅有本人供述无印证、主要证据间重大矛盾、间接证据不能相互印证——这三类情形在实务中最常见。</td>
+    </tr>
+    <tr>
+      <td>不可能判徒刑以上</td>
+      <td><span class="xref" onclick="showArticle('arrest',9)">第九条</span> + <span class="xref" onclick="showArticle('arrest',26)">第二十六条第2款</span></td>
+      <td>依据刑法及量刑规范进行刑罚推算。注意：第九条用的是"可能判处"，只需要论证不存在判处徒刑以上的可能性即可触发第二十六条第2款的应当不捕。</td>
+    </tr>
+    <tr>
+      <td>无社会危险性</td>
+      <td><span class="xref" onclick="showArticle('arrest',10)">第十条</span> + <span class="xref" onclick="showArticle('arrest',11)">第十一条</span> + <span class="xref" onclick="showArticle('arrest',28)">第二十八条</span></td>
+      <td>核心武器：<span class="xref" onclick="showArticle('arrest',11)">第十一条</span>第二款——公安机关承担社会危险性的举证责任！在案证据不能证明→要求公安补充移送→未补充移送→应当不捕。同时逐项比对<span class="xref" onclick="showArticle('arrest',28)">第二十八条</span>七种应当不捕情形。</td>
+    </tr>
+    <tr>
+      <td>未成年人</td>
+      <td><span class="xref" onclick="showArticle('arrest',13)">第十三条</span> + <span class="xref" onclick="showArticle('arrest',28)">第二十八条第（五）项</span></td>
+      <td>严格限制适用逮捕——需综合衡量社会危险性+监护帮教条件。第二十八条第（五）项：未成年人+悔罪+具备监护帮教条件→应当不捕。</td>
+    </tr>
+    <tr>
+      <td>非法证据</td>
+      <td><span class="xref" onclick="showArticle('arrest',14)">第十四条</span></td>
+      <td>逮捕阶段即可启动排非。言词证据绝对排除（刑讯逼供/暴力威胁），实物证据相对排除（不能补正或合理解释→排除）。逮捕阶段排非比审查起诉阶段门槛更低——只要有"不能排除"非法收集可能即可排除言词证据。</td>
+    </tr>
+    <tr>
+      <td>程序违法</td>
+      <td><span class="xref" onclick="showArticle('arrest',17)">第十七条</span></td>
+      <td>九项程序要求逐一核查：管辖权（第18条细化）、是否讯问、是否听取律师意见（第19条）、是否超期、人大代表是否报请许可等。</td>
+    </tr>
+    <tr>
+      <td>轻罪但情节恶劣</td>
+      <td><span class="xref" onclick="showArticle('arrest',12)">第十二条</span></td>
+      <td>警惕检方引用此条款"补强"逮捕理由。本条是"罪行较轻但情节恶劣"的特殊逮捕条款——如果案件本身不属于针对妇女/儿童/老年人/残疾人的暴力犯罪，也不涉及食品/药品/医疗/社保领域，则本条不适用。</td>
+    </tr>
+    <tr>
+      <td>捕后羁押必要性</td>
+      <td><span class="xref" onclick="showArticle('arrest',22)">第二十二条</span></td>
+      <td>逮捕后二个月内公安未有效开展侦查或无实质进展→可争取不批准延长羁押期限。不符合逮捕条件→上级院在决定不批延的同时应撤销逮捕或通知下级院撤销。</td>
+    </tr>
+  </table>
+
+  <h3><span class="badge badge-p">审查起诉阶段</span> 六个辩护场景</h3>
+  <table class="tips-table">
+    <tr><th style="width:22%">辩护场景</th><th style="width:38%">对应条款</th><th style="width:40%">操作要点</th></tr>
+    <tr>
+      <td>证据不足</td>
+      <td><span class="xref" onclick="showArticle('prosecute',5)">第五条</span> + <span class="xref" onclick="showArticle('prosecute',8)">第八条</span> + <span class="xref" onclick="showArticle('prosecute',19)">第十九条</span></td>
+      <td>第五条的证明标准是"排除合理怀疑"，第八条要求"证据链条完整+相互印证+事实认定唯一"。三次机会：一次退补后申请不诉，二次退补后应当不诉。</td>
+    </tr>
+    <tr>
+      <td>定性错误</td>
+      <td><span class="xref" onclick="showArticle('prosecute',6)">第六条</span></td>
+      <td>此罪彼罪之辩→争取轻罪定性。第六条第二款为疑难罪名设置了三级递进程序（检察官联席会→检察长→检委会），可据此申请充分论证。</td>
+    </tr>
+    <tr>
+      <td>量刑情节</td>
+      <td><span class="xref" onclick="showArticle('prosecute',7)">第七条</span> + <span class="xref" onclick="showArticle('prosecute',16)">第十六条</span></td>
+      <td>第七条第二款要求量刑情节须有证据证实——律师证据收集至关重要。第十六条要求量刑建议须"全面、客观"并阐明理由和依据，可据此要求充分说理。</td>
+    </tr>
+    <tr>
+      <td>非法证据</td>
+      <td><span class="xref" onclick="showArticle('prosecute',9)">第九条</span></td>
+      <td>审查起诉阶段提出排非书面申请。第九条第三款要求在审查报告中记录排非情况——申请排非后务必跟进确认是否记录在案。</td>
+    </tr>
+    <tr>
+      <td>相对不起诉</td>
+      <td><span class="xref" onclick="showArticle('prosecute',20)">第二十条</span></td>
+      <td>核心两要素：犯罪情节轻微+不需要判处刑罚或免除刑罚。第二十条第二款六项综合因素（年龄/性格/经历/犯罪情节/犯罪后表现/其他）——围绕这六项组织证据和意见。</td>
+    </tr>
+    <tr>
+      <td>羁押必要性</td>
+      <td><span class="xref" onclick="showArticle('prosecute',12)">第十二条</span></td>
+      <td>逮捕后"仍应当"进行羁押必要性审查——这是一个持续性义务。申请后有关机关须在十日内反馈处理情况。</td>
+    </tr>
+  </table>
+</div>
+
+</main>
+
+<footer style="max-width:960px;margin:0 auto;padding:0 24px 48px;">
+  <p><b>数据来源</b>：公众号「刑事参考」（审查逮捕）+ 「法律人那些事」（审查起诉）| 逮捕版：PDF提取并修正OCR错字（讯讯逼供→刑讯逼供、不制→不捕、不摘→不捕、不精确→不捕确）；已去除重复段落。起诉版：图片后附文字版提取。</p>
+  <p><b>清洗日期</b>：2026-06-11 | <b>清洗人</b>：光子郎 | <b>版本</b>：v2</p>
+</footer>
+
+<script>
+// ============================================================
+// ARTICLE DATA - 完整全文存储，供弹窗调用
+// ============================================================
+const A = {
+  // -------------------- 审查逮捕 38条 --------------------
+  1:{n:'第一条',t:'坚持高质效办好每一个案件',c:'人民检察院办理审查逮捕案件要善于从纷繁复杂的法律事实中准确把握实质法律关系，善于从具体法律条文中深刻领悟法治精神，善于在法理情的有机统一中实现公平正义，做到检察办案质量、效率、效果有机统一于公平正义。'},
+  2:{n:'第二条',t:'坚持严格依法办案',c:'坚持以事实为根据、以法律为准绳，坚持法律面前人人平等，依法准确适用逮捕条件。根据在案证据，综合认定涉嫌犯罪的事实、情节和可能判处的刑罚，准确把握犯罪嫌疑人的社会危险性，依法作出逮捕或者不捕的决定，履行法律监督职责。'},
+  3:{n:'第三条',t:'坚持惩罚犯罪与保障人权并重',c:'适用逮捕措施应当秉持客观公正立场，准确认定案件事实和情节，依法惩罚犯罪，发挥逮捕措施在保证刑事诉讼活动正常进行中的重要作用，依法保障犯罪嫌疑人和其他诉讼参与人的合法权利。'},
+  4:{n:'第四条',t:'坚持全面准确贯彻宽严相济刑事政策',c:'综合考虑涉嫌犯罪的性质、情节、社会危害性、认罪悔罪等情况，依法该严则严、当宽则宽、宽严相济。适用逮捕措施应当与涉嫌犯罪的严重程度相适应。既要防止该捕不捕、轻纵犯罪，也要防止不该捕而捕、构罪即捕。'},
+  5:{n:'第五条',t:'坚持依法准确把握逮捕标准',c:'加强对审查逮捕案件证据的审查，准确把握逮捕的事实证据条件、刑罚条件和社会危险性条件，避免逮捕标准与起诉标准混同。既不能以审查起诉标准作为逮捕标准，对符合逮捕条件但尚未达到提起公诉标准的犯罪嫌疑人作出不捕决定，也不能降低逮捕标准，将不符合逮捕条件的犯罪嫌疑人予以逮捕。'},
+  6:{n:'第六条',t:'坚持依法全面履行检察监督职能',c:'办理审查逮捕案件，应当依法监督立案、监督撤案，发现并纠正侦查活动违法、排除非法证据，防范冤错案件，注重发现遗漏犯罪嫌疑人、遗漏犯罪事实，发现并移送其他检察监督线索。'},
+  7:{n:'第七条',t:'逮捕案件基本标准',c:'符合下列条件的，属于达到逮捕案件基本标准：（一）有证据证明有犯罪事实，可能判处徒刑以上刑罚，采取取保候审尚不足以防止发生社会危险性；（二）证据具有客观性、关联性、合法性；（三）适用法律正确；（四）诉讼程序合法，办案活动规范；（五）依法履行法律监督职责。\n\n有证据证明犯罪嫌疑人有犯罪事实，可能判处十年有期徒刑以上刑罚，或者有证据证明犯罪嫌疑人有犯罪事实，可能判处徒刑以上刑罚，曾经故意犯罪或者身份不明的审查逮捕案件，同时具备本条第一款第二项至第五项的，符合逮捕案件基本标准。\n\n犯罪嫌疑人违反取保候审、监视居住有关规定，情节严重的审查逮捕案件，同时具备本条第一款第二项至第五项的，符合逮捕案件基本标准。'},
+  8:{n:'第八条',t:'"有证据证明有犯罪事实"的认定',c:'"有证据证明有犯罪事实"是指同时具备下列情形：（一）有证据证明发生了犯罪事实；（二）有证据证明该犯罪事实是犯罪嫌疑人实施的；（三）证明犯罪嫌疑人实施犯罪行为的证据已经查证属实。\n\n犯罪事实既可以是单一犯罪行为的事实，也可以是数个犯罪行为中任何一个犯罪行为的事实，或者多次犯罪中的一次犯罪行为的事实。共同犯罪中，对于已有证据证明有犯罪事实的犯罪嫌疑人，符合逮捕条件的，应当批准或者决定逮捕。'},
+  9:{n:'第九条',t:'"可能判处徒刑以上刑罚"的认定',c:'"可能判处徒刑以上刑罚"是指根据已经查明的犯罪事实、情节，依照刑法及有关量刑规范可能对犯罪嫌疑人判处徒刑以上的刑罚。'},
+  10:{n:'第十条',t:'"采取取保候审尚不足以防止发生社会危险性"的认定',c:'"采取取保候审尚不足以防止发生社会危险性"是指犯罪嫌疑人符合下列社会危险性情形：（一）可能实施新的犯罪的；（二）有危害国家安全、公共安全或者社会秩序的现实危险的；（三）可能毁灭、伪造证据，干扰证人作证或者串供的；（四）可能对被害人、举报人、控告人实施打击报复的；（五）企图自杀或者逃跑的。\n\n前款规定的社会危险性的具体情形，应当根据刑事诉讼法、《人民检察院刑事诉讼规则》等有关规定予以认定。'},
+  11:{n:'第十一条',t:'社会危险性的审查认定',c:'审查认定犯罪嫌疑人是否具有社会危险性，应当以公安机关移送的社会危险性相关证据为依据，并结合犯罪嫌疑人涉嫌犯罪的性质、情节、认罪认罚等情况综合认定。必要时，可以通过讯问犯罪嫌疑人、询问证人等诉讼参与人、听取辩护律师意见等方式，核实相关证据。\n\n对于在案证据能够证明犯罪嫌疑人具有社会危险性的，应当审查是否在提请批准逮捕书中专门予以说明。对于在案证据不能证明犯罪嫌疑人具有社会危险性的，人民检察院可以要求公安机关补充移送犯罪嫌疑人具有社会危险性的证据，公安机关没有补充移送的，应当作出不批准逮捕的决定。'},
+  12:{n:'第十二条',t:'罪行较轻但情节恶劣的逮捕适用',c:'犯罪嫌疑人罪行较轻，可能判处徒刑以上刑罚，但犯罪情节恶劣，社会危险性大，具有下列情形之一的，一般应当予以逮捕：（一）以妇女、儿童、老年人、残疾人为对象实施暴力犯罪，严重影响人民群众安全感的；（二）在食品、药品、医疗、社会保障等领域损害人民群众利益，影响恶劣的；（三）其他犯罪情节恶劣、社会危险性大的。'},
+  13:{n:'第十三条',t:'未成年犯罪嫌疑人的审查逮捕',c:'对未成年犯罪嫌疑人审查逮捕，应当根据未成年犯罪嫌疑人涉嫌犯罪的性质、情节、主观恶性、有无监护与社会帮教条件、认罪认罚等情况，综合衡量其社会危险性，严格限制适用逮捕措施。'},
+  14:{n:'第十四条',t:'审查逮捕中的非法证据排除',c:'办理审查逮捕案件，应当依照法律和相关规定严格审查证据收集的合法性，发现侦查人员以非法方法收集证据的，应当及时调查核实，具有下列情形之一的，应当依法排除非法证据，不得作为逮捕的依据：（一）采用刑讯逼供等非法方法收集的犯罪嫌疑人供述和采用暴力、威胁等非法方法收集的证人证言、被害人陈述，或者不能排除采用上述非法方法收集的证据的；（二）收集的物证、书证不符合法定程序，可能严重影响司法公正，公安机关不能补正或者无法作出合理解释的。\n\n审查逮捕中，对于影响审查逮捕的重要证据缺失的，可以要求公安机关及时调取，必要时，检察机关可以调查核实。'},
+  15:{n:'第十五条',t:'"适用法律正确"的认定',c:'"适用法律正确"是指根据审查逮捕案件事实、证据，准确认定是否涉嫌犯罪以及涉嫌犯罪的罪名、罪数，准确、完整援引法律条文及司法解释。'},
+  16:{n:'第十六条',t:'特殊逮捕条件的相关定义',c:'"可能判处十年有期徒刑以上刑罚"是指根据已经查明的犯罪事实和情节，依照刑法及有关量刑规范可能对犯罪嫌疑人判处十年有期徒刑以上刑罚。\n\n"曾经故意犯罪"是指犯罪嫌疑人曾因故意犯罪被人民法院依法作出有罪判决或者裁定并已发生法律效力。曾因涉嫌犯罪被撤销案件或者被不起诉的，不属于"曾经故意犯罪"的情形。\n\n"身份不明"是指犯罪嫌疑人不讲真实姓名、住址，且公安机关通过信息系统比对、档案信息比对或者生物识别信息比对等方式确实无法查明犯罪嫌疑人的真实身份。\n\n对于被取保候审、监视居住的可能判处徒刑以下刑罚的犯罪嫌疑人，违反取保候审、监视居住规定，严重影响诉讼活动正常进行的，可以予以逮捕。'},
+  17:{n:'第十七条',t:'审查逮捕的程序要求',c:'办理审查逮捕案件应当符合下列程序要求：（一）对办理的审查逮捕案件有管辖权；（二）依法讯问犯罪嫌疑人；（三）依法听取辩护律师意见；（四）依法告知当事人诉讼权利、义务，按规定送达法律文书；（五）对担任县级以上各级人民代表大会代表的犯罪嫌疑人决定采取逮捕措施的，依法报请许可；（六）在法定期限内审结案件，并及时送达法律文书；（七）逮捕后需要公安机关继续侦查的案件，制作继续侦查提纲，写明需要继续侦查的事项、理由、侦查方向、需补充收集的证据及其证明作用等，送达公安机关；（八）办理涉外、涉港澳台的案件，依法落实向相关部门报告、报备等要求；（九）符合其他相关办案程序规定。'},
+  18:{n:'第十八条',t:'管辖',c:'办理审查逮捕案件，应当审查案件的管辖是否符合有关规定。经有权决定的上级公安机关指定侦查管辖的案件，由侦查案件公安机关的同级人民检察院负责审查逮捕工作。\n\n对于公安机关没有管辖权而提请批准逮捕的案件，人民检察院不予受理，并告知公安机关移送有管辖权的机关依法处理或者报请指定管辖。\n\n对于管辖不明而提请批准逮捕的案件，情况紧急的，人民检察院可以先行依法开展审查逮捕工作。犯罪嫌疑人符合逮捕条件、不予羁押可能影响诉讼活动正常进行的，可以在批准逮捕后，告知公安机关依法处理或者报请指定管辖。'},
+  19:{n:'第十九条',t:'听取辩护律师意见',c:'办理审查逮捕案件，犯罪嫌疑人已经委托辩护律师的，可以听取辩护律师的意见。辩护律师提出要求的，应当听取辩护律师的意见。对辩护律师的意见应当制作笔录，辩护律师提出的书面意见应当附卷。\n\n辩护律师提出犯罪嫌疑人不构成犯罪、无社会危险性、不适宜羁押或者侦查活动有违法情形等书面意见的，检察人员应当审查，并在相关文书中说明是否采纳的情况和理由。\n\n直接听取辩护律师意见有困难的，可以通过电话、视频等方式听取意见并记录在案，或者通知辩护律师提出书面意见。无法通知或者在指定期限内未提出意见的，应当记录在案。'},
+  20:{n:'第二十条',t:'法律监督职责',c:'办理审查逮捕案件，应当依法履行法律监督职责，注重在重大、疑难、复杂等案件侦查活动中提出意见建议。具有下列情形之一的，应当依法提出监督意见：（一）发现公安机关应当立案而不立案或者不应当立案而立案的；（二）发现公安机关存在刑讯逼供、非法取证等侦查违法行为的；（三）发现遗漏应当逮捕的犯罪嫌疑人或者有遗漏罪行的；（四）发现逮捕后公安机关未实质性开展继续侦查的；（五）发现侦查人员滥用职权、失职渎职、徇私枉法等职务违法犯罪线索或者民事、行政、公益诉讼检察监督线索，应当移送相关部门的。'},
+  21:{n:'第二十一条',t:'逮捕决定的作出',c:'办理审查逮捕案件，应当根据审查情况依法作出逮捕或者不捕的决定，不得直接提出采取取保候审措施的意见。\n\n经审查认为符合逮捕条件，但公安机关提请逮捕的罪名不准确的，应当依据审查认定的罪名作出逮捕决定。\n\n公安机关申请撤回提请批准逮捕案件的，一般不予同意，并依法作出逮捕或者不捕的决定。'},
+  22:{n:'第二十二条',t:'延长侦查羁押期限的审查',c:'办理公安机关提请延长侦查羁押期限的案件，应当进行实质化审查。\n\n不符合刑事诉讼法延长侦查羁押期限的有关规定，犯罪嫌疑人不再符合逮捕条件或者犯罪嫌疑人没有继续羁押必要的，应当作出不批准延长羁押期限的决定。\n\n公安机关在对犯罪嫌疑人执行逮捕后二个月以内未有效开展侦查工作或者侦查取证工作没有实质进展的，可以作出不批准延长侦查羁押期限的决定。\n\n犯罪嫌疑人不符合逮捕条件，需要撤销下级人民检察院逮捕决定的，上级人民检察院在作出不批准延长侦查羁押期限决定的同时，应当作出撤销逮捕的决定，或者通知下级人民检察院撤销逮捕。'},
+  23:{n:'第二十三条',t:'逮捕案件办案质效不高的情形',c:'逮捕案件存在下列情形之一的，属于办案质效不高：（一）事实认定存在较大瑕疵的；（二）证据存在较大瑕疵，应当发现而未发现，或者发现后未要求补正、作出合理解释，或者应当依法排除非法证据而未排除，作为审查逮捕的依据予以逮捕，尚未造成错捕的；（三）对可能判处徒刑以上刑罚把握确有不当的；（四）未依法讯问犯罪嫌疑人、听取辩护律师意见，或者未依法听取被害人一方意见的；（五）审查逮捕超过办案期限的；（六）应当履行法律监督职责而未履行的；（七）对重大敏感案件风险评估不到位，未按规定报告，处置不当，造成不良影响的；（八）法律文书、工作文书制作不规范，存在较大瑕疵的；（九）其他严重违反办案规定的情形。'},
+  24:{n:'第二十四条',t:'不合格逮捕案件的情形',c:'具有下列情形之一的，属于不合格逮捕案件：（一）本院没有管辖权而批准或者决定逮捕的，但具有本标准第十八条第三款规定的除外；（二）对没有犯罪事实或者具有刑事诉讼法第十六条规定不追究刑事责任情形的人批准或者决定逮捕的；（三）逮捕后被撤销案件、不起诉、法院作出无罪判决等，经案件质量评查确认逮捕确有严重错误的；（四）其他违反办案规定，造成严重后果或者恶劣影响的。'},
+  25:{n:'第二十五条',t:'不捕案件总体要求',c:'人民检察院办理审查逮捕案件，在事实认定、证据审查、法律适用、诉讼程序、法律监督等方面应当符合本标准第二章的相关规定，对不符合逮捕条件的，依法作出不批准逮捕或者不予逮捕决定，并准确适用不捕情形。对不构成犯罪的犯罪嫌疑人，不能以证据不足作出不捕决定或者以不致发生社会危险性作出不捕决定；对证据不足的犯罪嫌疑人，不能以不致发生社会危险性作出不捕决定。'},
+  26:{n:'第二十六条',t:'应当作出不捕决定的情形',c:'犯罪嫌疑人没有犯罪事实或者具有刑事诉讼法第十六条规定不追究刑事责任情形的，应当作出不捕决定。\n\n有证据证明有犯罪事实，但不足以判处徒刑以上刑罚的，应当作出不捕决定。'},
+  27:{n:'第二十七条',t:'不属于"有证据证明有犯罪事实"的情形',c:'具有下列情形之一的，不属于"有证据证明有犯罪事实"，应当作出不捕决定：（一）仅有犯罪嫌疑人本人的有罪供述，而无其他证据印证的；（二）证明犯罪嫌疑人有罪的主要证据之间存在重大矛盾且难以排除的；（三）共同犯罪案件中，同案犯的供述存在重大矛盾，且无其他证据证明犯罪嫌疑人实施了共同犯罪行为的；（四）没有直接证据，间接证据不能相互印证的；（五）非法证据依法予以排除后，其他证据不足以证明有犯罪事实的；（六）现有证据不能证明犯罪嫌疑人达到法定刑事责任年龄的；（七）虽有证据证明发生了犯罪事实，但不足以证明犯罪事实是该犯罪嫌疑人实施的；（八）其他不足以证明有犯罪事实的情形。\n\n对于已经符合逮捕条件，但需要进一步补充证据的，不能以案件尚未达到证据确实、充分而作出不捕决定，应当在作出批准逮捕决定的同时，制发继续侦查提纲，并跟踪督促。'},
+  28:{n:'第二十八条',t:'罪行较轻、无社会危险性应当不捕的情形',c:'犯罪嫌疑人涉嫌的罪行较轻，且没有其他重大犯罪嫌疑，具有下列情形之一，采取取保候审不致发生社会危险性的，应当作出不捕决定：（一）属于预备犯、中止犯，或者防卫过当，避险过当的；（二）主观恶性较小的初犯，共同犯罪中的从犯、胁从犯，犯罪后具有认罪悔罪、自首、立功或者积极退赃，赔偿损失等情节的；（三）过失犯罪的犯罪嫌疑人，犯罪后有悔罪表现，有效控制损失或者积极赔偿损失的；（四）犯罪嫌疑人与被害人双方根据刑事诉讼法的有关规定达成和解协议，经审查，认为和解系自愿、合法且已经履行或者提供担保的；（五）犯罪嫌疑人系未成年人或者在校学生，本人有悔罪表现，其家庭、学校或者所在社区、居民委员会、村民委员会具备监护、帮教条件的；（六）犯罪嫌疑人系已满七十五周岁的人；（七）采取取保候审不发生社会危险性的其他情形。'},
+  29:{n:'第二十九条',t:'建议监视居住',c:'对符合刑事诉讼法第七十四条第一款规定的犯罪嫌疑人，人民检察院可以作出不批准逮捕决定，并可以建议公安机关采取监视居住措施。'},
+  30:{n:'第三十条',t:'不批准逮捕的理由说明',c:'对于不批准逮捕的案件，应当根据具体情形，从以下方面说明理由，并书面送达公安机关：（一）对于没有犯罪事实、不追究刑事责任或者不符合刑罚条件不批准逮捕的案件，重点围绕不符合犯罪构成要件、不追究刑事责任的具体情形或者不足以判处徒刑以上刑罚说明理由；（二）对于证据不足不批准逮捕的案件，重点围绕在案证据情况以及未达到逮捕证明标准说明理由；（三）对于不致发生社会危险性不批准逮捕的案件，重点围绕涉嫌犯罪的性质、情节、社会危害程度、认罪悔罪等情况，以及具备取保候审条件，不羁押不致危害社会、妨碍诉讼等说明理由。'},
+  31:{n:'第三十一条',t:'不捕后补充侦查提纲',c:'对于不批准逮捕后需要公安机关进一步补充侦查的案件，人民检察院应当制作补充侦查提纲，写明需要补充侦查的事项、理由、侦查方向、需补充收集的证据及其证明作用等，送达公安机关。'},
+  32:{n:'第三十二条',t:'不捕后的跟踪监督',c:'人民检察院对于作出不批准逮捕决定的案件，应当加强对案件的跟踪监督：（一）对于没有犯罪事实或者犯罪嫌疑人具有刑事诉讼法第十六条规定的不追究刑事责任情形的，应当告知公安机关撤销案件；（二）对于有犯罪事实需要追究刑事责任，但不是被立案侦查的犯罪嫌疑人实施，或者共同犯罪案件中部分犯罪嫌疑人不负刑事责任的，应当告知公安机关对有关犯罪嫌疑人终止侦查；（三）对因证据不足作出不批准逮捕决定，需要补充侦查的，应当督促公安机关补充侦查取证或者依法作出处理；（四）对因不致发生社会危险性或者不足以判处徒刑以上刑罚作出不批准逮捕决定的，应当监督公安机关及时侦查、移送审查起诉。\n\n具有本条第一款第一项、第二项规定的情形，公安机关在收到不批准逮捕决定书后超过十五日未要求复议、提请复核，也不撤销案件或者终止侦查的，人民检察院应当发出纠正违法通知书并监督纠正。'},
+  33:{n:'第三十三条',t:'不捕案件办案质效不高的情形',c:'不捕案件存在下列情形之一的，属于办案质效不高：（一）事实认定、证据审查、法律适用、诉讼程序、法律监督等方面具有本标准第二十三条规定情形的；（二）对应当逮捕的犯罪嫌疑人作出不捕决定确有不当的；（三）不捕情形适用错误的；（四）应当说明不捕的理由而未说明的；（五）其他严重违反办案规定的情形。'},
+  34:{n:'第三十四条',t:'不合格不捕案件的情形',c:'具有下列情形之一的，属于不合格不捕案件：（一）对应当逮捕的犯罪嫌疑人不捕，致使犯罪嫌疑人故意实施新的犯罪，经案件质量评查确认不捕确有严重错误的；（二）对应当逮捕的犯罪嫌疑人不捕，致使严重影响诉讼活动正常进行，经案件质量评查确认不捕确有严重错误的；（三）上级人民检察院发现下级人民检察院不捕决定错误，在案件事实、证据无变化的情况下改为批准逮捕，经案件质量评查确认不捕确有严重错误的；（四）其他违反办案规定，造成严重后果或者恶劣影响的。'},
+  35:{n:'第三十五条',c:'本标准作为检察人员依法规范办案的基本依据和案件质量检查、评查的重要参考。'},
+  36:{n:'第三十六条',t:'质效认定的程序与责任',c:'认定办案质效不高案件、不合格案件，应当经案件质量评查后，报请检察长或者检察委员会决定。\n\n办案单位应当将办案质效不高及不合格情况作为对检察官日常考核评价的重要依据。对办案质效不高及不合格案件反映出的问题，办案单位应当加强总结分析、监督管理、问题整改。\n\n坚持谁办案谁负责，谁决定谁负责，对于办案质效不高或者不合格案件，分清个人责任、集体责任、上下级检察机关的责任，全面准确落实司法责任制。'},
+  37:{n:'第三十七条',t:'参照适用',c:'国家安全机关、海警机构、监狱等立案侦查的刑事案件和人民检察院直接立案侦查案件、监察机关移送起诉案件的审查逮捕，参照适用本标准。有特殊规定的，从其规定。'},
+  38:{n:'第三十八条',c:'本标准自印发之日起施行。'}
+};
+
+const P = {
+  1:{n:'第一条',t:'坚持高质效办好每一个案件',c:'人民检察院办理审查起诉案件要善于从纷繁复杂的法律事实中准确把握实质法律关系，善于从具体法律条文中深刻领悟法治精神，善于在法理情的有机统一中实现公平正义，做到检察办案质量、效率、效果有机统一于公平正义。'},
+  2:{n:'第二条',t:'坚持严格依法办案',c:'以事实为根据，以法律为准绳，客观公正地审查案件，依法排除非法证据，补正瑕疵证据，构建以证据为核心的刑事指控体系，确保案件事实清楚，证据确实、充分，犯罪性质和罪名认定准确。'},
+  3:{n:'第三条',t:'强化诉讼监督',c:'依法对侦查活动、审判活动实行法律监督，对确有错误的判决、裁定，依法提出抗诉；对侦查、审判中的违法情形，依法提出纠正意见。'},
+  4:{n:'第四条',t:'全面审查案件',c:'人民检察院应当全面审查影响定罪量刑的全部事实、情节，重点审查以下内容：（一）犯罪嫌疑人的身份、刑事责任能力；（二）犯罪事实是否清楚，证据是否确实、充分；（三）犯罪性质和罪名的认定是否正确；（四）有无遗漏罪行和其他应当追究刑事责任的人；（五）是否属于不应追究刑事责任的；（六）有无附带民事诉讼；（七）侦查活动是否合法。'},
+  5:{n:'第五条',t:'准确认定犯罪事实',c:'审查认定犯罪事实应当客观全面，全面审查证据的客观性、关联性、合法性，对证据的证明力进行综合分析判断，排除合理怀疑，确保认定的每一事实均有证据支持。'},
+  6:{n:'第六条',t:'准确认定犯罪性质和罪名',c:'应当根据犯罪构成要件，结合案件事实、证据、法律及相关司法解释，准确认定犯罪性质，精准确定罪名。\n\n对于涉及此罪与彼罪、一罪与数罪等疑难复杂问题，应当加强分析论证，必要时提请检察官联席会议讨论或者报请检察长、检察委员会决定。'},
+  7:{n:'第七条',t:'准确认定量刑情节',c:'全面审查法定量刑情节和酌定量刑情节，特别是自首、立功、认罪认罚、累犯、主从犯等对量刑有重大影响的情节。\n\n对量刑情节的认定应当有证据证实，并在审查报告中予以分析论证。'},
+  8:{n:'第八条',t:'构建证据体系',c:'围绕犯罪构成要件和量刑事实，全面梳理、分析、排列证据，形成证据链条完整、证据之间相互印证、事实认定唯一的刑事指控证据体系。\n\n证据的收集、固定、审查、运用应当遵守法定程序。'},
+  9:{n:'第九条',t:'排除非法证据',c:'严格依照刑事诉讼法和"两高三部"《关于办理刑事案件严格排除非法证据若干问题的规定》等规定，对采用刑讯逼供等非法方法收集的犯罪嫌疑人、被告人供述和采用暴力、威胁等非法方法收集的证人证言、被害人陈述，应当依法予以排除。\n\n收集物证、书证不符合法定程序，可能严重影响司法公正的，应当要求侦查机关补正或者作出合理解释；不能补正或者作出合理解释的，对该证据应当予以排除。\n\n在审查起诉阶段排除非法证据的，应当在审查报告中说明情况，并将排除非法证据的有关情况记录在案。'},
+  10:{n:'第十条',t:'及时收集、固定证据',c:'发现侦查机关应当收集、固定而未收集、固定的证据，特别是可能影响定罪量刑的证据，应当要求侦查机关补充收集、固定或者自行收集、固定。'},
+  11:{n:'第十一条',t:'听取意见',c:'人民检察院审查案件，应当讯问犯罪嫌疑人，听取辩护人或者值班律师、被害人及其诉讼代理人的意见，并记录在案。\n\n辩护人或者值班律师、被害人及其诉讼代理人提出书面意见的，应当附卷。'},
+  12:{n:'第十二条',t:'羁押必要性审查',c:'犯罪嫌疑人被逮捕后，人民检察院仍应当对羁押的必要性进行审查。对于不需要继续羁押的，应当建议予以释放或者变更强制措施。有关机关应当在十日以内将处理情况通知人民检察院。'},
+  13:{n:'第十三条',t:'办案期限',c:'严格遵守刑事诉讼法规定的办案期限，提高办案效率。对于符合速裁程序、简易程序条件的案件，应当依法适用，及时办理。'},
+  14:{n:'第十四条',t:'提起公诉的条件',c:'人民检察院认为犯罪嫌疑人的犯罪事实已经查清，证据确实、充分，依法应当追究刑事责任的，应当作出起诉决定，按照审判管辖的规定，向人民法院提起公诉。'},
+  15:{n:'第十五条',t:'起诉书的制作',c:'起诉书应当做到：（一）被告人的基本情况准确无误；（二）指控的犯罪事实清楚，叙述详略得当，重点突出；（三）认定犯罪事实的证据确实、充分；（四）起诉的罪名准确，法律适用正确；（五）量刑情节表述客观全面。'},
+  16:{n:'第十六条',t:'量刑建议',c:'人民检察院向人民法院提起公诉，一般应当提出量刑建议。提出量刑建议应当全面、客观，充分考虑量刑情节，阐明量刑建议的理由和依据。\n\n对于认罪认罚案件，应当在审查起诉阶段告知犯罪嫌疑人诉讼权利和认罪认罚的法律规定，听取犯罪嫌疑人、辩护人或者值班律师、被害人及其诉讼代理人的意见，并记录在案。犯罪嫌疑人认罪认罚的，应当在辩护人或者值班律师在场的情况下签署认罪认罚具结书。'},
+  17:{n:'第十七条',t:'不起诉的种类',c:'不起诉分为：（一）法定不起诉；（二）证据不足不起诉（存疑不起诉）；（三）相对不起诉（酌定不起诉）；（四）附条件不起诉（仅适用于未成年人刑事案件）。'},
+  18:{n:'第十八条',t:'法定不起诉的适用',c:'犯罪嫌疑人没有犯罪事实，或者有刑事诉讼法第十六条规定的情形之一的，人民检察院应当作出不起诉决定。'},
+  19:{n:'第十九条',t:'证据不足不起诉的适用',c:'对于二次补充侦查的案件，人民检察院仍然认为证据不足，不符合起诉条件的，应当作出不起诉决定。\n\n对于经过一次补充侦查的案件，认为证据不足，不符合起诉条件，且没有再次退回补充侦查必要的，经检察长批准，可以作出不起诉决定。'},
+  20:{n:'第二十条',t:'相对不起诉的适用',c:'犯罪情节轻微，依照刑法规定不需要判处刑罚或者免除刑罚的，人民检察院可以作出不起诉决定。\n\n适用相对不起诉，应当综合考虑犯罪嫌疑人的年龄、性格、经历、犯罪情节、犯罪后的表现等因素，严格依法把握适用条件。'},
+  21:{n:'第二十一条',t:'附条件不起诉的适用',c:'对于未成年人涉嫌刑法分则第四章、第五章、第六章规定的犯罪，可能判处一年有期徒刑以下刑罚，符合起诉条件，但有悔罪表现的，人民检察院可以作出附条件不起诉决定。'},
+  22:{n:'第二十二条',t:'不起诉决定的宣告、送达和后续处理',c:'不起诉的决定，应当公开宣布，并且将不起诉决定书送达被不起诉人和他的所在单位。如果被不起诉人在押，应当立即释放。\n\n决定不起诉的案件，人民检察院应当同时对侦查中查封、扣押、冻结的财物解除查封、扣押、冻结。对被不起诉人需要给予行政处罚、处分或者需要没收其违法所得的，人民检察院应当提出检察意见，移送有关主管机关处理。有关主管机关应当将处理结果及时通知人民检察院。'},
+  23:{n:'第二十三条',t:'侦查活动监督',c:'人民检察院在审查起诉中，发现侦查人员以非法方法收集证据的，应当依法提出纠正意见。构成犯罪的，依法追究刑事责任。\n\n对于侦查活动中的违法情形，根据情节轻重，可以分别采取口头纠正、发出纠正违法通知书、追究刑事责任等方式进行监督。'},
+  24:{n:'第二十四条',t:'审判活动监督',c:'人民检察院发现人民法院审理案件违反法律规定的诉讼程序，有权向人民法院提出纠正意见。'},
+  25:{n:'第二十五条',t:'刑事抗诉',c:'人民检察院认为本级人民法院第一审的判决、裁定确有错误的时候，应当向上一级人民法院提出抗诉。\n\n被害人及其法定代理人不服地方各级人民法院第一审的判决的，自收到判决书后五日以内，有权请求人民检察院提出抗诉。人民检察院自收到被害人及其法定代理人的请求后五日以内，应当作出是否抗诉的决定并且答复请求人。'},
+  26:{n:'第二十六条',t:'高质效案件的基本要求',c:'高质效的审查起诉案件应当做到：（一）事实认定清楚，证据确实、充分；（二）定性准确，量刑适当；（三）程序合法，文书规范；（四）效果良好，案结事了。'},
+  27:{n:'第二十七条',t:'办案质效不高案件的情形',c:'审查起诉案件有下列情形之一的，属于办案质效不高：（一）因审查不细、把关不严，造成事实认定、定性出现偏差，但未造成严重后果的；（二）提起公诉后被人民法院判决改变定性、单处罚金或者免予刑事处罚，且非因新出现证据或量刑情节等客观原因造成的；（三）应当提出抗诉而未提出，或者不应当提出抗诉而提出，被上级人民检察院撤回抗诉的；（四）因审查不细，遗漏罪行或犯罪事实的；（五）应当排除的非法证据没有排除，影响案件质量，但未造成严重后果的；（六）办案程序存在明显瑕疵的；（七）因办案不当引发涉检信访，经核查确有过错的；（八）其他可以认定为办案质效不高的情形。'},
+  28:{n:'第二十八条',t:'不合格案件的情形',c:'审查起诉案件有下列情形之一的，属于不合格案件：（一）认定事实或者适用法律错误，导致错误起诉或者错误不起诉的；（二）提起公诉后因证据不足、指控的犯罪不能成立，人民法院作出无罪判决，并经分析研判、质量评查，确属检察环节把关不严造成的；（三）因事实、证据认定错误，导致抗诉错误的；（四）严重违反法定程序，或者存在刑讯逼供等严重违法取证行为，导致案件处理错误的；（五）因办案人员主观故意或者重大过失，导致案件处理出现严重错误，造成恶劣社会影响的；（六）其他可以认定为不合格案件的情形。'},
+  29:{n:'第二十九条',t:'质量评查',c:'人民检察院应当建立健全审查起诉案件质量评查机制，定期组织对本院办理的审查起诉案件进行评查，重点评查不诉案件、撤回起诉案件、无罪判决案件、涉检信访案件等。\n\n评查结果应当作为检察官考核评价的重要依据。'},
+  30:{n:'第三十条',t:'适用范围',c:'本标准适用于检察机关办理的各类刑事案件的审查起诉工作。\n\n对于监察机关移送起诉的案件，除适用监察法有关规定外，审查起诉工作参照本标准执行。'},
+  31:{n:'第三十一条',c:'本标准自印发之日起施行。'}
+};
+
+// ============================================================
+// TAB SWITCHING
+// ============================================================
+document.querySelectorAll('#topnav button[data-tab]').forEach(btn => {
+  btn.addEventListener('click', function(){
+    document.querySelectorAll('#topnav button').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.getElementById(this.dataset.tab).classList.add('active');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+// ============================================================
+// MODAL SYSTEM
+// ============================================================
+function showArticle(doc, num) {
+  const data = doc === 'arrest' ? A : P;
+  const art = data[num];
+  if (!art) return;
+
+  const overlay = document.getElementById('modal-overlay');
+  const header = document.getElementById('modal-header');
+  const title = document.getElementById('modal-title');
+  const body = document.getElementById('modal-body');
+
+  header.className = 'modal-header ' + (doc === 'arrest' ? 'arrest' : 'prosecute');
+  title.textContent = '【' + (doc === 'arrest' ? '审查逮捕' : '审查起诉') + '】' + art.n + (art.t ? ' — ' + art.t : '');
+  body.innerHTML = '<div style="white-space:pre-wrap">' + art.c + '</div>';
+
+  overlay.classList.add('show');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModalDirect() {
+  document.getElementById('modal-overlay').classList.remove('show');
+  document.body.style.overflow = '';
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modal-overlay')) {
+    closeModalDirect();
+  }
+}
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeModalDirect();
+});
+</script>
+
+</body>
+</html>
